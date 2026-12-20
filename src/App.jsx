@@ -119,21 +119,24 @@ const reasons = [
   },
 ];
 
-const testimonials = [
+const clientValues = [
   {
-    name: "Rachana Sharma",
-    role: "Managing Director, TD Traders",
-    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+    step: "01 / DISCOVER",
+    title: "Start with understanding",
+    text: "We begin by learning your goals, users, and constraints, then shape a practical direction for the work.",
+    illustration: "discover",
   },
   {
-    name: "Rachana Sharma",
-    role: "Managing Director, TD Traders",
-    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+    step: "02 / COLLABORATE",
+    title: "Build in partnership",
+    text: "Clear communication keeps decisions, progress, and next steps visible throughout the project.",
+    illustration: "collaborate",
   },
   {
-    name: "Rachana Sharma",
-    role: "Managing Director, TD Traders",
-    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+    step: "03 / GROW",
+    title: "Plan for what’s next",
+    text: "We consider how your digital product can adapt as your customers and business needs change.",
+    illustration: "grow",
   },
 ];
 
@@ -505,47 +508,66 @@ function FeatureSections() {
   );
 }
 
-function Testimonials() {
-  const [active, setActive] = useState(0);
-  const visibleTestimonials = testimonials.map((_, index) => testimonials[(index + active) % testimonials.length]);
+function ClientValueIllustration({ type }) {
+  if (type === "discover") {
+    return (
+      <svg viewBox="0 0 160 110">
+        <circle className="value-illustration__halo" cx="80" cy="55" r="44" />
+        <path className="value-illustration__bubble" d="M43 32h64a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H69L52 94l4-13h-13a15 15 0 0 1-15-15V47a15 15 0 0 1 15-15Z" />
+        <path className="value-illustration__line" d="M52 51h46M52 63h31" />
+        <circle className="value-illustration__pulse" cx="111" cy="31" r="7" />
+      </svg>
+    );
+  }
+
+  if (type === "collaborate") {
+    return (
+      <svg viewBox="0 0 160 110">
+        <circle className="value-illustration__halo" cx="80" cy="55" r="44" />
+        <rect className="value-illustration__panel" x="35" y="23" width="72" height="58" rx="12" />
+        <path className="value-illustration__line" d="M48 40h45M48 52h31M48 64h38" />
+        <rect className="value-illustration__accent" x="83" y="58" width="43" height="30" rx="10" />
+        <path className="value-illustration__accent-line" d="M94 69h21" />
+        <circle className="value-illustration__pulse" cx="119" cy="27" r="6" />
+      </svg>
+    );
+  }
 
   return (
-    <section className="testimonials section-wrap">
-      <div className="section-title section-title--center">
-        <h2>Feedback That Inspires Us</h2>
-        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
+    <svg viewBox="0 0 160 110">
+      <circle className="value-illustration__halo" cx="80" cy="55" r="44" />
+      <path className="value-illustration__bar" d="M42 82V66h17v16M70 82V51h17v31M98 82V36h17v46" />
+      <path className="value-illustration__growth" d="m43 54 24-13 18 7 31-27" />
+      <path className="value-illustration__growth-arrow" d="M103 21h13v13" />
+      <circle className="value-illustration__pulse" cx="116" cy="21" r="5" />
+    </svg>
+  );
+}
+
+function ClientValues() {
+  return (
+    <section className="client-values section-wrap" data-reveal>
+      <div className="client-values__heading">
+        <p className="client-values__eyebrow">The Network Sansar approach</p>
+        <h2>What clients value</h2>
+        <p>Our principles for making digital projects clearer, more collaborative, and ready for what’s next.</p>
       </div>
-      <div className="testimonial-row">
-        <button
-          className="carousel-arrow"
-          type="button"
-          aria-label="Previous testimonials"
-          onClick={() => setActive((index) => (index + testimonials.length - 1) % testimonials.length)}
-        >
-          <ArrowIcon />
-        </button>
-        {visibleTestimonials.map((testimonial, index) => (
+      <div className="client-values__grid">
+        {clientValues.map((value, index) => (
           <article
-            className="testimonial-card"
+            className="client-values__card"
             data-reveal
-            style={{ "--reveal-delay": `${index * 90}ms` }}
-            key={`${testimonial.name}-${index}`}
+            style={{ "--reveal-delay": `${index * 100}ms` }}
+            key={value.step}
           >
-            <span className="testimonial-card__quote" aria-hidden="true">“</span>
-            <div className="testimonial-card__avatar" aria-hidden="true">RS</div>
-            <h3>{testimonial.name}</h3>
-            <p className="testimonial-card__role">{testimonial.role}</p>
-            <p>{testimonial.text}</p>
+            <div className={`client-values__illustration client-values__illustration--${value.illustration}`} aria-hidden="true">
+              <ClientValueIllustration type={value.illustration} />
+            </div>
+            <p className="client-values__step">{value.step}</p>
+            <h3>{value.title}</h3>
+            <p className="client-values__description">{value.text}</p>
           </article>
         ))}
-        <button
-          className="carousel-arrow"
-          type="button"
-          aria-label="Next testimonials"
-          onClick={() => setActive((index) => (index + 1) % testimonials.length)}
-        >
-          <ArrowIcon />
-        </button>
       </div>
     </section>
   );
@@ -682,7 +704,7 @@ function HomePage() {
       <Hero />
       <Services />
       <FeatureSections />
-      <Testimonials />
+      <ClientValues />
       <Contact />
       <Partners />
     </>
