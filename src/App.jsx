@@ -662,13 +662,13 @@ function Contact() {
 
   return (
     <section className="contact section-wrap" data-reveal>
-      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Network Sansar office in Lionschowk, Chitwan">
+      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Network Sansar office in Gaindakot-2, Nawalparasi, near Namuna Boarding School">
         <div className="map-road map-road--one" />
         <div className="map-road map-road--two" />
         <div className="map-road map-road--three" />
         <div className="map-water" />
         <span className="map-pin">●</span>
-        <span className="map-label">Lionschowk, Chitwan</span>
+        <span className="map-label">Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
       </div>
       <div className="contact-card" data-reveal="right">
         <h2>Drop Us a Message and Let’s Collaborate</h2>
@@ -740,7 +740,7 @@ function Footer() {
         <h2>Contact Info</h2>
         <a href="tel:+9779826652377">+977 982 665 2377</a>
         <a href="mailto:networksansar12@gmail.com">NetworkSansar12@gmail.com</a>
-        <span>Lionschowk, Chitwan</span>
+        <span>Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
       </div>
       <div className="site-footer__column site-footer__newsletter">
         <h2>Newsletter</h2>

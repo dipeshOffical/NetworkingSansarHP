@@ -76,8 +76,9 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
     ...(logoPath ? { logo: `${siteOrigin}${logoPath}` } : {}),
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Lionschowk",
-      addressLocality: "Chitwan",
+      streetAddress: "Gaindakot-2, near Namuna Boarding School",
+      addressLocality: "Gaindakot",
+      addressRegion: "Nawalparasi",
       addressCountry: "NP",
     },
   };
