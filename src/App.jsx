@@ -1,0 +1,776 @@
+import { useEffect, useState } from "react";
+import logo from "../assets/network-sansar-logo.png";
+import heroBackground from "../assets/hero-background.png";
+import heroRobot from "../assets/hero-robot.png";
+import codeIcon from "../assets/service-code-icon.png";
+import client1 from "../Logo Client 1.png";
+import client2 from "../Logo Client 2.png";
+import client3 from "../Logo Client 3.png";
+import client4 from "../Logo Client 4.png";
+import client5 from "../Logo Client 5.png";
+
+export const services = [
+  {
+    title: "Full-Stack Development",
+    icon: "code",
+    href: "/services/full-stack-development/",
+    description:
+      "Custom websites, applications and software built around your business goals, with thoughtful experiences across devices.",
+    intro:
+      "Build a digital product that works as beautifully behind the scenes as it does for the people who use it. Network Sansar helps businesses plan and develop web experiences and software tailored to their needs.",
+    points: [
+      "Responsive website and application development",
+      "Custom software and business workflow solutions",
+      "API integration and ongoing product improvements",
+    ],
+  },
+  {
+    title: "AI Based Digital Solutions",
+    icon: "ai",
+    href: "/services/ai-digital-solutions/",
+    description:
+      "Practical AI and digital solutions that help teams make better use of their information and simplify everyday work.",
+    intro:
+      "Explore practical ways to bring AI into your digital products and business workflows. We focus on solutions that support real needs and fit into the way your team works.",
+    points: [
+      "AI features designed around specific business needs",
+      "Data-informed digital experiences and workflows",
+      "Integration of AI capabilities into web applications",
+    ],
+  },
+  {
+    title: "Cloud Computing and DevOps",
+    icon: "cloud",
+    href: "/services/cloud-devops/",
+    description:
+      "Cloud and DevOps support to help your applications deploy reliably and grow with your business.",
+    intro:
+      "A dependable cloud foundation can make it easier to release and operate digital products. Network Sansar helps teams improve their cloud setup and development workflows as their needs evolve.",
+    points: [
+      "Cloud environment planning and configuration",
+      "Deployment automation and CI/CD workflows",
+      "Application operations, reliability and scaling support",
+    ],
+  },
+  {
+    title: "Mobile App Development",
+    icon: "mobile",
+    href: "/services/mobile-app-development/",
+    description:
+      "Mobile app design and development to make your digital services useful and easy to access on the go.",
+    intro:
+      "Extend your digital product to mobile with an experience designed for the way people use phones and tablets. We help shape mobile app ideas into clear, practical experiences for your customers and team.",
+    points: [
+      "Mobile-first product planning and interface design",
+      "App development for common mobile platforms",
+      "Integration with websites, services and business tools",
+    ],
+  },
+  {
+    title: "UI/UX Design",
+    icon: "design",
+    href: "/services/ui-ux-design/",
+    description:
+      "User-focused web and mobile app design that makes digital products clearer, easier to use and consistent.",
+    intro:
+      "Thoughtful design helps people understand and use your digital product. We work on the structure and interface of web and mobile experiences, keeping your users and business goals in view.",
+    points: [
+      "User flows and information structure",
+      "Web and mobile interface design",
+      "Consistent visual systems for digital products",
+    ],
+  },
+  {
+    title: "IT Consulting",
+    icon: "consulting",
+    href: "/services/it-consulting/",
+    description:
+      "Technology planning and IT consulting to help you choose practical next steps for your business.",
+    intro:
+      "Choosing the right technology can be challenging. Network Sansar provides IT consulting to help clarify your requirements, evaluate options and plan digital work around your business priorities.",
+    points: [
+      "Technology needs and requirements discovery",
+      "Digital project planning and solution guidance",
+      "Practical recommendations aligned with business goals",
+    ],
+  },
+];
+
+const reasons = [
+  {
+    icon: "✦",
+    title: "Tailored Solutions",
+    text: "We understand that every business is unique, which is why we deliver custom technology solutions designed to fit your specific needs.",
+  },
+  {
+    icon: "♟",
+    title: "Expert Team",
+    text: "Our experienced professionals bring expertise and creativity to every project, ensuring the highest quality outcomes.",
+  },
+  {
+    icon: "➤",
+    title: "Cutting-Edge Technology",
+    text: "We leverage the latest tools and technologies to create solutions that are future-ready.",
+  },
+  {
+    icon: "◎",
+    title: "Customer-Centric Approach",
+    text: "Your success is our priority. We work closely with you to understand your goals and deliver beyond expectations.",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Rachana Sharma",
+    role: "Managing Director, TD Traders",
+    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+  },
+  {
+    name: "Rachana Sharma",
+    role: "Managing Director, TD Traders",
+    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+  },
+  {
+    name: "Rachana Sharma",
+    role: "Managing Director, TD Traders",
+    text: "The team delivered an AI-powered analytics tool that transformed how we interpret data. Their approach was both strategic and creative, making the project a huge success.",
+  },
+];
+
+const clients = [client1, client2, client3, client4, client5];
+
+export const routes = {
+  "/": {
+    title: "Network Sansar | Your Digital Success Partner",
+    description:
+      "Network Sansar provides tailored web and mobile app development, UI/UX design, IT consulting, AI and cloud solutions for businesses.",
+    page: "home",
+  },
+  "/about/": {
+    title: "About Network Sansar | Digital Solutions in Nepal",
+    description:
+      "Meet Network Sansar, a technology partner for custom software, mobile apps, web design and practical IT consulting.",
+    page: "about",
+  },
+  "/services/": {
+    title: "IT Services | Network Sansar",
+    description:
+      "Explore web and mobile app development, UI/UX design, IT consulting, AI-based digital solutions and cloud DevOps services.",
+    page: "services",
+  },
+  "/services/full-stack-development/": {
+    title: "Full-Stack Development Services | Network Sansar",
+    description:
+      "Explore custom website, web application and software development services from Network Sansar.",
+    page: "service",
+    serviceIndex: 0,
+  },
+  "/services/ai-digital-solutions/": {
+    title: "AI Digital Solutions | Network Sansar",
+    description:
+      "Discover practical AI features and digital workflows tailored to your business with Network Sansar.",
+    page: "service",
+    serviceIndex: 1,
+  },
+  "/services/cloud-devops/": {
+    title: "Cloud Computing and DevOps | Network Sansar",
+    description:
+      "Explore cloud setup, deployment automation and DevOps support for your applications from Network Sansar.",
+    page: "service",
+    serviceIndex: 2,
+  },
+  "/services/mobile-app-development/": {
+    title: "Mobile App Development Services | Network Sansar",
+    description:
+      "Plan and build mobile app experiences designed around your users and business goals with Network Sansar.",
+    page: "service",
+    serviceIndex: 3,
+  },
+  "/services/ui-ux-design/": {
+    title: "UI/UX Design Services | Network Sansar",
+    description:
+      "Explore user-focused UI/UX design for websites and mobile apps from Network Sansar.",
+    page: "service",
+    serviceIndex: 4,
+  },
+  "/services/it-consulting/": {
+    title: "IT Consulting Services | Network Sansar",
+    description:
+      "Get practical IT consulting and technology planning tailored to your business priorities from Network Sansar.",
+    page: "service",
+    serviceIndex: 5,
+  },
+  "/contact/": {
+    title: "Contact Network Sansar | Let’s Collaborate",
+    description:
+      "Contact Network Sansar to discuss a website, software, AI or cloud project for your business.",
+    page: "contact",
+  },
+};
+
+function normalizePath(path) {
+  if (!path || path === "/") return "/";
+  return `/${path.replace(/^\/+|\/+$/g, "")}/`;
+}
+
+function RevealAnimations() {
+  useEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return undefined;
+    }
+
+    const revealElements = document.querySelectorAll("[data-reveal]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+    );
+
+    document.documentElement.classList.add("motion-ready");
+    revealElements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("motion-ready");
+    };
+  }, []);
+
+  return null;
+}
+
+function PageMeta({ metadata }) {
+  useEffect(() => {
+    document.title = metadata.title;
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.append(description);
+    }
+    description.content = metadata.description;
+  }, [metadata]);
+
+  return null;
+}
+
+function ArrowIcon() {
+  return <span aria-hidden="true">→</span>;
+}
+
+function ServiceIcon({ kind }) {
+  if (kind === "code") {
+    return <img src={codeIcon} alt="" />;
+  }
+  const symbols = {
+    ai: "AI",
+    cloud: "☁",
+    mobile: "▯",
+    design: "✎",
+    consulting: "◎",
+  };
+  return (
+    <span className={`service-icon__symbol service-icon__symbol--${kind}`} aria-hidden="true">
+      {symbols[kind]}
+    </span>
+  );
+}
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setMobileOpen(false);
+  };
+
+  return (
+    <header className="site-header">
+      <a className="brand" href="/" aria-label="Network Sansar home" onClick={closeMenu}>
+        <img src={logo} alt="Networking Sansar — Your Digital Success Partner" />
+      </a>
+      <button
+        className="mobile-menu-toggle"
+        type="button"
+        aria-expanded={mobileOpen}
+        aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        onClick={() => setMobileOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <nav className={`main-nav${mobileOpen ? " main-nav--open" : ""}`} aria-label="Main navigation">
+        <a href="/" onClick={closeMenu}>Home</a>
+        <a href="/about/" onClick={closeMenu}>About Us</a>
+        <div className="nav-dropdown">
+          <button
+            type="button"
+            className="nav-dropdown__toggle"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            Services <span className="chevron" aria-hidden="true" />
+          </button>
+          {menuOpen && (
+            <div className="nav-dropdown__menu">
+              <a href="/services/" onClick={closeMenu}>All Services</a>
+              {services.map((service) => (
+                <a href={service.href} onClick={closeMenu} key={service.href}>{service.title}</a>
+              ))}
+            </div>
+          )}
+        </div>
+        <a href="/contact/" onClick={closeMenu}>Contact Us</a>
+      </nav>
+      <div className="social-links" aria-label="Social media">
+        <a href="/contact/" aria-label="Facebook">f</a>
+        <a href="/contact/" aria-label="Instagram" className="social-links__instagram">◎</a>
+        <a href="/contact/" aria-label="LinkedIn">in</a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section
+      className="hero"
+      style={{ "--hero-background": `url("${heroBackground}")` }}
+    >
+      <div className="hero__copy">
+        <span className="hero__tag">Full-Stack Development</span>
+        <h1>
+          Empowering Businesses with
+          <br />
+          Cutting-Edge <span>IT Solutions</span>
+        </h1>
+        <div className="hero__actions">
+          <a className="button button--light" href="/contact/">Get in Touch</a>
+          <a className="button button--outline" href="/services/">Overview All Services</a>
+        </div>
+      </div>
+      <img
+        className="hero__robot"
+        src={heroRobot}
+        alt="A friendly robot working on a laptop"
+        fetchpriority="high"
+      />
+      <a className="hero__scroll" href="/services/" aria-label="View our services">
+        <span />
+      </a>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section className="services section-wrap" data-reveal>
+      <div className="section-heading">
+        <div>
+          <h2>Solutions We Provide</h2>
+          <p>Explore web, mobile, design and technology services tailored to your business needs</p>
+        </div>
+        <a className="button button--primary" href="/services/">Overview All Services</a>
+      </div>
+      <div className="services-grid">
+        {services.map((service, index) => (
+          <article
+            className="service-card"
+            data-reveal
+            style={{ "--reveal-delay": `${Math.min(index, 5) * 70}ms` }}
+            key={service.href}
+          >
+            <span className="service-card__number">{String(index + 1).padStart(2, "0")}</span>
+            <div className="service-card__icon"><ServiceIcon kind={service.icon} /></div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <a className="service-card__link" href={service.href}>
+              Read More <span><ArrowIcon /></span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FeatureSections() {
+  return (
+    <section className="features-band">
+      <article className="feature-panel feature-panel--intro" data-reveal="left">
+        <div className="feature-panel__copy">
+          <h2>Innovating Today, Shaping Tomorrow</h2>
+          <p className="feature-panel__eyebrow">
+            Explore a wide range of tailored solutions designed to meet your unique business needs
+          </p>
+          <p>
+            Welcome to Network Sansar, where innovation meets excellence. As a leading tech company, we specialize in
+            providing cutting-edge digital solutions tailored to meet the evolving needs of businesses. From custom
+            software development and IT consulting to web and mobile app design, our team of experts is dedicated to
+            delivering exceptional results.
+          </p>
+          <a className="button button--primary" href="/contact/">Get in Touch</a>
+        </div>
+        <div className="feature-art feature-art--innovation" aria-hidden="true">
+          <div className="feature-art__orbit feature-art__orbit--one" />
+          <div className="feature-art__orbit feature-art__orbit--two" />
+          <div className="feature-art__screen"><span /><span /><span /></div>
+          <div className="feature-art__person">✦</div>
+          <div className="feature-art__spark feature-art__spark--one">✣</div>
+          <div className="feature-art__spark feature-art__spark--two">✦</div>
+        </div>
+      </article>
+      <article className="feature-panel feature-panel--reasons" data-reveal="right">
+        <div className="feature-art feature-art--work" aria-hidden="true">
+          <div className="feature-art__blueprint"><span /><span /><span /><span /></div>
+          <div className="feature-art__gear">⚙</div>
+          <div className="feature-art__plant">✧</div>
+        </div>
+        <div className="feature-panel__copy">
+          <h2>Why We’re the Perfect Fit for You</h2>
+          <p className="feature-panel__eyebrow">
+            Explore a wide range of tailored solutions designed to meet your unique business needs
+          </p>
+          <div className="reasons-grid">
+            {reasons.map((reason) => (
+              <div className="reason" key={reason.title}>
+                <span className="reason__icon" aria-hidden="true">{reason.icon}</span>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const [active, setActive] = useState(0);
+  const visibleTestimonials = testimonials.map((_, index) => testimonials[(index + active) % testimonials.length]);
+
+  return (
+    <section className="testimonials section-wrap">
+      <div className="section-title section-title--center">
+        <h2>Feedback That Inspires Us</h2>
+        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
+      </div>
+      <div className="testimonial-row">
+        <button
+          className="carousel-arrow"
+          type="button"
+          aria-label="Previous testimonials"
+          onClick={() => setActive((index) => (index + testimonials.length - 1) % testimonials.length)}
+        >
+          <ArrowIcon />
+        </button>
+        {visibleTestimonials.map((testimonial, index) => (
+          <article
+            className="testimonial-card"
+            data-reveal
+            style={{ "--reveal-delay": `${index * 90}ms` }}
+            key={`${testimonial.name}-${index}`}
+          >
+            <span className="testimonial-card__quote" aria-hidden="true">“</span>
+            <div className="testimonial-card__avatar" aria-hidden="true">RS</div>
+            <h3>{testimonial.name}</h3>
+            <p className="testimonial-card__role">{testimonial.role}</p>
+            <p>{testimonial.text}</p>
+          </article>
+        ))}
+        <button
+          className="carousel-arrow"
+          type="button"
+          aria-label="Next testimonials"
+          onClick={() => setActive((index) => (index + 1) % testimonials.length)}
+        >
+          <ArrowIcon />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <section className="contact section-wrap" data-reveal>
+      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Network Sansar office in Lionschowk, Chitwan">
+        <div className="map-road map-road--one" />
+        <div className="map-road map-road--two" />
+        <div className="map-road map-road--three" />
+        <div className="map-water" />
+        <span className="map-pin">●</span>
+        <span className="map-label">Lionschowk, Chitwan</span>
+      </div>
+      <div className="contact-card" data-reveal="right">
+        <h2>Drop Us a Message and Let’s Collaborate</h2>
+        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
+        <form onSubmit={handleSubmit}>
+          <label>
+            Full Name
+            <input name="name" type="text" autoComplete="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required />
+          </label>
+          <button className="button button--light" type="submit">Send Message</button>
+          {submitted && <p className="form-message" role="status">Thanks for reaching out. We’ll be in touch.</p>}
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Partners() {
+  return (
+    <section className="partners section-wrap">
+      <div className="section-title section-title--center">
+        <h2>Partner With</h2>
+        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
+      </div>
+      <div className="partners__logos">
+        {clients.map((client, index) => (
+          <img
+            src={client}
+            alt={`Partner ${index + 1} logo`}
+            data-reveal
+            style={{ "--reveal-delay": `${index * 70}ms` }}
+            loading="lazy"
+            decoding="async"
+            key={client}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer" data-reveal>
+      <div className="site-footer__about">
+        <a href="/" aria-label="Network Sansar home"><img src={logo} alt="" /></a>
+        <p>With a commitment to excellence, we deliver advanced IT solutions designed to empower businesses in a competitive landscape.</p>
+        <div className="social-links social-links--footer" aria-label="Social media">
+          <a href="/contact/" aria-label="Facebook">f</a>
+          <a href="/contact/" aria-label="Instagram">◎</a>
+          <a href="/contact/" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div className="site-footer__column">
+        <h2>Links</h2>
+        <a href="/about/">About Us</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact Us</a>
+      </div>
+      <div className="site-footer__column">
+        <h2>Contact Info</h2>
+        <a href="tel:+9779826652377">+977 982 665 2377</a>
+        <a href="mailto:networksansar12@gmail.com">NetworkSansar12@gmail.com</a>
+        <span>Lionschowk, Chitwan</span>
+      </div>
+      <div className="site-footer__column site-footer__newsletter">
+        <h2>Newsletter</h2>
+        <form onSubmit={(event) => event.preventDefault()}>
+          <label className="visually-hidden" htmlFor="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Email Goes Here" required />
+          <button type="submit" aria-label="Subscribe"><ArrowIcon /></button>
+        </form>
+      </div>
+      <p className="site-footer__copyright">2024 © NetworkSansar. All Rights Reserved</p>
+    </footer>
+  );
+}
+
+function PageIntro({ label, title, description, parentBreadcrumbs = [] }) {
+  return (
+    <section className="page-intro" data-reveal>
+      <div className="page-intro__inner">
+        <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {parentBreadcrumbs.map((breadcrumb) => (
+            <span className="breadcrumbs__parent" key={breadcrumb.href}>
+              <span aria-hidden="true">/</span>
+              <a href={breadcrumb.href}>{breadcrumb.label}</a>
+            </span>
+          ))}
+          <span aria-hidden="true">/</span><span aria-current="page">{label}</span>
+        </nav>
+        <p className="page-intro__label">{label}</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+    </section>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Services />
+      <FeatureSections />
+      <Testimonials />
+      <Contact />
+      <Partners />
+    </>
+  );
+}
+
+function AboutPage() {
+  return (
+    <>
+      <PageIntro
+        label="About Us"
+        title="Technology shaped around your business"
+        description="Network Sansar helps businesses move forward with thoughtfully designed software and digital solutions."
+      />
+      <FeatureSections />
+      <section className="section-wrap about-services">
+        <div className="section-title">
+          <h2>A technology partner for your next step</h2>
+          <p>From a new digital product to better business workflows, explore how we can help.</p>
+        </div>
+        <Services />
+      </section>
+    </>
+  );
+}
+
+function ServicesPage() {
+  return (
+    <>
+      <PageIntro
+        label="Services"
+        title="Digital solutions for growing businesses"
+        description="Explore full-stack development, mobile apps, UI/UX design, IT consulting, AI and cloud services tailored to your business."
+      />
+      <Services />
+      <section className="section-wrap services-cta">
+        <h2>Have a project in mind?</h2>
+        <p>Tell us what you’re working on and let’s explore the right solution for your business.</p>
+        <a className="button button--primary" href="/contact/">Talk to our team</a>
+      </section>
+    </>
+  );
+}
+
+function ServiceDetailPage({ service }) {
+  return (
+    <>
+      <PageIntro
+        label={service.title}
+        title={service.title}
+        description={service.description}
+        parentBreadcrumbs={[{ label: "Services", href: "/services/" }]}
+      />
+      <article className="service-detail section-wrap">
+        <div className="service-detail__icon" data-reveal="left"><ServiceIcon kind={service.icon} /></div>
+        <div className="service-detail__content" data-reveal="right">
+          <p className="page-intro__label">Network Sansar Services</p>
+          <h2>{service.title} for your business</h2>
+          <p>{service.intro}</p>
+          <h3>How we can help</h3>
+          <ul>
+            {service.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
+          <a className="button button--primary" href="/contact/">Discuss your project</a>
+        </div>
+      </article>
+      <section className="section-wrap related-services">
+        <h2>Explore our other services</h2>
+        <div className="related-services__links">
+          {services.filter((item) => item.href !== service.href).map((item) => (
+            <a href={item.href} key={item.href}>{item.title} <ArrowIcon /></a>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ContactPage() {
+  return (
+    <>
+      <PageIntro
+        label="Contact"
+        title="Let’s talk about your project"
+        description="Get in touch with Network Sansar to discuss your goals and find a solution that fits."
+      />
+      <Contact />
+      <Partners />
+    </>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <section className="page-not-found">
+      <p className="page-intro__label">404</p>
+      <h1>We couldn’t find that page</h1>
+      <p>The link may be incorrect or the page may have moved.</p>
+      <a className="button button--primary" href="/">Return to home</a>
+    </section>
+  );
+}
+
+function RouteContent({ route }) {
+  switch (route.page) {
+    case "home":
+      return <HomePage />;
+    case "about":
+      return <AboutPage />;
+    case "services":
+      return <ServicesPage />;
+    case "service":
+      return <ServiceDetailPage service={services[route.serviceIndex]} />;
+    case "contact":
+      return <ContactPage />;
+    default:
+      return <NotFoundPage />;
+  }
+}
+
+export default function App({ path = "/" }) {
+  const normalizedPath = normalizePath(path);
+  const route = routes[normalizedPath];
+  const metadata = route ?? {
+    title: "Page Not Found | Network Sansar",
+    description: "The requested Network Sansar page could not be found.",
+  };
+
+  return (
+    <>
+      <PageMeta metadata={metadata} />
+      <RevealAnimations />
+      <Header />
+      <main>
+        <RouteContent route={route ?? { page: "not-found" }} />
+      </main>
+      <Footer />
+    </>
+  );
+}
