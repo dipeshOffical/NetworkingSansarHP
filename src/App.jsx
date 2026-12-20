@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import logo from "../assets/network-sansar-logo.png";
 import heroBackground from "../assets/hero-background.png";
 import heroRobot from "../assets/hero-robot.png";
@@ -8,6 +8,8 @@ import client2 from "../Logo Client 2.png";
 import client3 from "../Logo Client 3.png";
 import client4 from "../Logo Client 4.png";
 import client5 from "../Logo Client 5.png";
+
+const InnovationScene = lazy(() => import("./InnovationScene.jsx"));
 
 export const services = [
   {
@@ -500,14 +502,7 @@ function FeatureSections() {
           </p>
           <a className="button button--primary" href="/contact/">Get in Touch</a>
         </div>
-        <div className="feature-art feature-art--innovation" aria-hidden="true">
-          <div className="feature-art__orbit feature-art__orbit--one" />
-          <div className="feature-art__orbit feature-art__orbit--two" />
-          <div className="feature-art__screen"><span /><span /><span /></div>
-          <div className="feature-art__person">✦</div>
-          <div className="feature-art__spark feature-art__spark--one">✣</div>
-          <div className="feature-art__spark feature-art__spark--two">✦</div>
-        </div>
+        <InnovationArtwork />
       </article>
       <article className="feature-panel feature-panel--reasons" data-reveal="right">
         <div className="feature-art feature-art--work" aria-hidden="true">
@@ -532,6 +527,141 @@ function FeatureSections() {
         </div>
       </article>
     </section>
+  );
+}
+
+function InnovationArtwork() {
+  const artworkRef = useRef(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setMotionAllowed(!mediaQuery.matches);
+    updateMotionPreference();
+    mediaQuery.addEventListener("change", updateMotionPreference);
+    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    const artwork = artworkRef.current;
+    if (!artwork) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      setIsNearViewport(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setIsNearViewport(true);
+        }
+      },
+      { rootMargin: "180px" },
+    );
+    observer.observe(artwork);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const loadScene = isNearViewport && motionAllowed;
+
+  return (
+    <div
+      ref={artworkRef}
+      className="feature-art feature-art--innovation"
+      aria-hidden="true"
+    >
+      {loadScene && (
+        <Suspense fallback={null}>
+          <InnovationScene />
+        </Suspense>
+      )}
+      <InnovationConnectionsFallback />
+      <SolutionComposition />
+    </div>
+  );
+}
+
+function InnovationConnectionsFallback() {
+  return (
+    <div className="feature-art__fallback">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+        <path d="M46 51C91 49 111 80 153 104" />
+        <path d="M354 51C309 49 289 80 247 104" />
+        <path d="M46 209C91 211 111 180 153 156" />
+        <path d="M354 209C309 211 289 180 247 156" />
+        <circle cx="46" cy="51" r="4" />
+        <circle cx="354" cy="51" r="4" />
+        <circle cx="46" cy="209" r="4" />
+        <circle cx="354" cy="209" r="4" />
+      </svg>
+    </div>
+  );
+}
+
+function SolutionComposition() {
+  return (
+    <div className="feature-art__composition">
+      <div className="feature-art__service feature-art__service--web">
+        <span className="feature-art__service-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+            <path d="M4 8.5h16M8 6.5h.01M11 6.5h.01" />
+          </svg>
+        </span>
+        <span>Web</span>
+      </div>
+      <div className="feature-art__service feature-art__service--mobile">
+        <span className="feature-art__service-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="3" width="10" height="18" rx="2" />
+            <path d="M10 6h4M11 18h2" />
+          </svg>
+        </span>
+        <span>Mobile</span>
+      </div>
+      <div className="feature-art__service feature-art__service--ai">
+        <span className="feature-art__service-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" />
+            <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+          </svg>
+        </span>
+        <span>AI &amp; data</span>
+      </div>
+      <div className="feature-art__service feature-art__service--cloud">
+        <span className="feature-art__service-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.7-1.2 4.7 4.7 0 0 0 1.3 9.2Z" />
+          </svg>
+        </span>
+        <span>Cloud</span>
+      </div>
+      <div className="feature-art__solution-card">
+        <div className="feature-art__solution-toolbar">
+          <span className="feature-art__solution-mark"><i /><i /><i /><i /></span>
+          <span className="feature-art__solution-label">CUSTOM WORKSPACE</span>
+          <span className="feature-art__solution-status">LIVE</span>
+        </div>
+        <div className="feature-art__solution-heading">
+          <span>YOUR BUSINESS, CONNECTED</span>
+          <strong>Built around you.</strong>
+        </div>
+        <div className="feature-art__solution-widgets">
+          <span className="feature-art__solution-widget feature-art__solution-widget--chart">
+            <i /><i /><i /><i /><i />
+          </span>
+          <span className="feature-art__solution-widget feature-art__solution-widget--lines">
+            <i /><i /><i />
+          </span>
+        </div>
+        <span className="feature-art__solution-footer">
+          <i /> Thoughtful by design <b>↗</b>
+        </span>
+      </div>
+    </div>
   );
 }
 
