@@ -71,8 +71,8 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
     "@id": organizationId,
     name: "Network Sansar",
     url: siteOrigin,
-    email: "networksansar12@gmail.com",
-    telephone: "+9779826652377",
+    email: "sansarnetworking@gmail.com",
+    telephone: ["+9779845150490", "+9779849102823"],
     ...(logoPath ? { logo: `${siteOrigin}${logoPath}` } : {}),
     address: {
       "@type": "PostalAddress",

@@ -403,6 +403,14 @@ function Hero() {
       onPointerLeave={resetPointerPosition}
     >
       <svg className="hero__network" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="hero-node-sphere" cx="30%" cy="26%" r="76%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="34%" stopColor="#d7fcff" />
+            <stop offset="70%" stopColor="#63e2ff" />
+            <stop offset="100%" stopColor="#2485ff" />
+          </radialGradient>
+        </defs>
         <g className="hero__network-lines">
           <path d="M110 245 260 320 410 235 560 330 720 240 875 315 1060 215" />
           <path d="M180 520 350 430 520 520 695 410 865 500 1050 415" />
@@ -424,6 +432,11 @@ function Hero() {
           <circle cx="1050" cy="415" r="4" />
         </g>
       </svg>
+      <div className="hero__atmosphere" aria-hidden="true">
+        <span className="hero__air-layer hero__air-layer--one" />
+        <span className="hero__air-layer hero__air-layer--two" />
+        <span className="hero__air-layer hero__air-layer--three" />
+      </div>
       <div className="hero__copy">
         <span className="hero__tag">Full-Stack Development</span>
         <h1>
@@ -505,11 +518,7 @@ function FeatureSections() {
         <InnovationArtwork />
       </article>
       <article className="feature-panel feature-panel--reasons" data-reveal="right">
-        <div className="feature-art feature-art--work" aria-hidden="true">
-          <div className="feature-art__blueprint"><span /><span /><span /><span /></div>
-          <div className="feature-art__gear">⚙</div>
-          <div className="feature-art__plant">✧</div>
-        </div>
+        <WhyFitArtwork />
         <div className="feature-panel__copy">
           <h2>Why We’re the Perfect Fit for You</h2>
           <p className="feature-panel__eyebrow">
@@ -527,6 +536,73 @@ function FeatureSections() {
         </div>
       </article>
     </section>
+  );
+}
+
+function WhyFitArtwork() {
+  return (
+    <div className="feature-art feature-art--reasons" aria-hidden="true">
+      <svg className="fit-art__routes" viewBox="0 0 400 260" preserveAspectRatio="none">
+        <path className="fit-art__route fit-art__route--tailored" d="M112 58C132 56 142 71 158 94" />
+        <path className="fit-art__route fit-art__route--expert" d="M288 58C268 56 258 71 242 94" />
+        <path className="fit-art__route fit-art__route--future" d="M112 202C132 204 142 189 158 166" />
+        <path className="fit-art__route fit-art__route--people" d="M288 202C268 204 258 189 242 166" />
+        <circle className="fit-art__route-dot fit-art__route-dot--tailored" cx="158" cy="94" r="3" />
+        <circle className="fit-art__route-dot fit-art__route-dot--expert" cx="242" cy="94" r="3" />
+        <circle className="fit-art__route-dot fit-art__route-dot--future" cx="158" cy="166" r="3" />
+        <circle className="fit-art__route-dot fit-art__route-dot--people" cx="242" cy="166" r="3" />
+      </svg>
+      <div className="fit-art__orbit" aria-hidden="true">
+        <i />
+      </div>
+      <div className="fit-art__core">
+        <span className="fit-art__core-mark">
+          <svg viewBox="0 0 32 32">
+            <path d="M16 2.5c2.5 7 4 8.5 11 11-7 2.5-8.5 4-11 11-2.5-7-4-8.5-11-11 7-2.5 8.5-4 11-11Z" />
+            <circle cx="16" cy="13.5" r="2" />
+          </svg>
+        </span>
+        <span className="fit-art__core-label">THE PERFECT FIT</span>
+        <strong>Built around you</strong>
+      </div>
+      <div className="fit-art__node fit-art__node--tailored">
+        <span className="fit-art__node-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h10M18 7h2M4 17h2m4 0h10" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="8" cy="17" r="2" />
+          </svg>
+        </span>
+        <span className="fit-art__node-copy"><strong>Tailored</strong><small>for your goals</small></span>
+      </div>
+      <div className="fit-art__node fit-art__node--expert">
+        <span className="fit-art__node-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4" />
+          </svg>
+        </span>
+        <span className="fit-art__node-copy"><strong>Expert team</strong><small>ideas in sync</small></span>
+      </div>
+      <div className="fit-art__node fit-art__node--future">
+        <span className="fit-art__node-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="3" />
+            <path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3M10 10h4v4h-4z" />
+          </svg>
+        </span>
+        <span className="fit-art__node-copy"><strong>Future-ready</strong><small>ready to evolve</small></span>
+      </div>
+      <div className="fit-art__node fit-art__node--people">
+        <span className="fit-art__node-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" />
+            <path d="M7.5 12h2l1.2-2.2 2.1 4.4 1.3-2.2h2.4" />
+          </svg>
+        </span>
+        <span className="fit-art__node-copy"><strong>People first</strong><small>you come first</small></span>
+      </div>
+    </div>
   );
 }
 
@@ -868,8 +944,9 @@ function Footer() {
       </div>
       <div className="site-footer__column">
         <h2>Contact Info</h2>
-        <a href="tel:+9779826652377">+977 982 665 2377</a>
-        <a href="mailto:networksansar12@gmail.com">NetworkSansar12@gmail.com</a>
+        <a href="tel:+9779845150490">+977 984 515 0490</a>
+        <a href="tel:+9779849102823">+977 984 910 2823</a>
+        <a href="mailto:sansarnetworking@gmail.com">sansarnetworking@gmail.com</a>
         <span>Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
       </div>
       <div className="site-footer__column site-footer__newsletter">
