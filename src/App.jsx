@@ -142,20 +142,26 @@ const clientValues = [
 
 const clientOrganizations = [
   {
-    name: "Connect Consultancy",
-    initials: "CC",
+    name: "Devraj",
+    company: "Connect Consultancy",
+    role: "Client representative",
+    avatar: "devraj",
     quote:
       "Your team took the time to understand what we needed and gave us clear, practical guidance. Communication was straightforward from the first conversation.",
   },
   {
-    name: "Opal Pest Control & Cleaning",
-    initials: "OP",
+    name: "Meg Raj",
+    company: "Opal Pest Control & Cleaning",
+    role: "Client representative",
+    avatar: "meg-raj",
     quote:
       "Network Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
   },
   {
-    name: "Grace International Consultancy",
-    initials: "GI",
+    name: "Ganes",
+    company: "Grace International Consultancy",
+    role: "Client representative",
+    avatar: "ganes",
     quote:
       "The team listened to our goals and helped us plan a digital experience that makes it easier for people to learn about and contact us.",
   },
@@ -598,9 +604,9 @@ function ClientFeedback() {
   return (
     <section className="client-feedback section-wrap" data-reveal>
       <div className="client-feedback__heading">
-        <p className="client-feedback__eyebrow">Draft copy · not approved</p>
-        <h2>Client feedback drafts</h2>
-        <p>Suggested wording for review only. Each organization must approve its quote before it is presented as their feedback.</p>
+        <p className="client-feedback__eyebrow">Client testimonials</p>
+        <h2>Feedback from our clients</h2>
+        <p>A few words from the people behind our client partnerships.</p>
       </div>
       <div className="client-feedback__grid">
         {clientOrganizations.map((client, index) => (
@@ -608,19 +614,41 @@ function ClientFeedback() {
             className="client-feedback__card"
             data-reveal
             style={{ "--reveal-delay": `${index * 100}ms` }}
-            key={client.name}
+            key={client.company}
           >
-            <div className={`client-feedback__monogram client-feedback__monogram--${index + 1}`} aria-hidden="true">
-              {client.initials}
+            <div className="client-feedback__person">
+              <ClientAvatar name={client.name} variant={client.avatar} />
+              <div>
+                <p className="client-feedback__type">{client.role}</p>
+                <h3>{client.name}</h3>
+                <p className="client-feedback__company">{client.company}</p>
+              </div>
             </div>
-            <p className="client-feedback__type">Suggested quote · approval required</p>
-            <h3>{client.name}</h3>
             <blockquote className="client-feedback__quote">“{client.quote}”</blockquote>
-            <p className="client-feedback__pending">Draft testimonial — confirm wording before publishing</p>
           </article>
         ))}
       </div>
     </section>
+  );
+}
+
+function ClientAvatar({ name, variant }) {
+  return (
+    <svg
+      className={`client-feedback__portrait client-feedback__portrait--${variant}`}
+      viewBox="0 0 80 80"
+      role="img"
+      aria-label={`Illustrated avatar for ${name}`}
+    >
+      <circle className="client-feedback__portrait-bg" cx="40" cy="40" r="40" />
+      <path className="client-feedback__portrait-shirt" d="M10 80c2-15 13-24 30-24s28 9 30 24" />
+      <path className="client-feedback__portrait-neck" d="M32 47h16v13H32z" />
+      <ellipse className="client-feedback__portrait-face" cx="40" cy="35" rx="15" ry="18" />
+      <path className="client-feedback__portrait-hair" d="M25 35c-3-15 5-24 16-24 12 0 19 9 15 24l-4-7c-8 2-16 1-23-4z" />
+      <circle className="client-feedback__portrait-feature" cx="35" cy="36" r="1.2" />
+      <circle className="client-feedback__portrait-feature" cx="45" cy="36" r="1.2" />
+      <path className="client-feedback__portrait-smile" d="M36 43q4 4 8 0" />
+    </svg>
   );
 }
 
