@@ -342,29 +342,78 @@ function Header() {
 }
 
 function Hero() {
+  function handlePointerMove(event) {
+    if (
+      event.pointerType === "touch" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+    event.currentTarget.style.setProperty("--pointer-x", `${x * 10}px`);
+    event.currentTarget.style.setProperty("--pointer-y", `${y * 8}px`);
+  }
+
+  function resetPointerPosition(event) {
+    event.currentTarget.style.setProperty("--pointer-x", "0px");
+    event.currentTarget.style.setProperty("--pointer-y", "0px");
+  }
+
   return (
     <section
       className="hero"
       style={{ "--hero-background": `url("${heroBackground}")` }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointerPosition}
     >
+      <svg className="hero__network" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g className="hero__network-lines">
+          <path d="M110 245 260 320 410 235 560 330 720 240 875 315 1060 215" />
+          <path d="M180 520 350 430 520 520 695 410 865 500 1050 415" />
+          <path d="M260 320 350 430M560 330 520 520M720 240 695 410M875 315 865 500" />
+        </g>
+        <g className="hero__network-nodes">
+          <circle cx="110" cy="245" r="3" />
+          <circle cx="260" cy="320" r="4" />
+          <circle cx="410" cy="235" r="3" />
+          <circle cx="560" cy="330" r="4" />
+          <circle cx="720" cy="240" r="3" />
+          <circle cx="875" cy="315" r="4" />
+          <circle cx="1060" cy="215" r="3" />
+          <circle cx="180" cy="520" r="3" />
+          <circle cx="350" cy="430" r="4" />
+          <circle cx="520" cy="520" r="3" />
+          <circle cx="695" cy="410" r="4" />
+          <circle cx="865" cy="500" r="3" />
+          <circle cx="1050" cy="415" r="4" />
+        </g>
+      </svg>
       <div className="hero__copy">
         <span className="hero__tag">Full-Stack Development</span>
         <h1>
-          Empowering Businesses with
-          <br />
-          Cutting-Edge <span>IT Solutions</span>
+          Empowering Businesses
+          <br className="hero__mobile-break" />
+          {" "}with
+          <br className="hero__desktop-break" />
+          {" "}Cutting-Edge <span>IT Solutions</span>
         </h1>
         <div className="hero__actions">
           <a className="button button--light" href="/contact/">Get in Touch</a>
           <a className="button button--outline" href="/services/">Overview All Services</a>
         </div>
       </div>
-      <img
-        className="hero__robot"
-        src={heroRobot}
-        alt="A friendly robot working on a laptop"
-        fetchpriority="high"
-      />
+      <div className="hero__artwork">
+        <img
+          className="hero__robot"
+          src={heroRobot}
+          alt="A friendly robot working on a laptop"
+          fetchpriority="high"
+        />
+      </div>
       <a className="hero__scroll" href="/services/" aria-label="View our services">
         <span />
       </a>
