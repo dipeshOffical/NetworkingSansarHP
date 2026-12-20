@@ -140,6 +140,12 @@ const clientValues = [
   },
 ];
 
+const clientOrganizations = [
+  { name: "Connect Consultancy", initials: "CC" },
+  { name: "Opal Pest Control & Cleaning", initials: "OP" },
+  { name: "Grace International Consultancy", initials: "GI" },
+];
+
 const clients = [client1, client2, client3, client4, client5];
 
 export const routes = {
@@ -573,6 +579,35 @@ function ClientValues() {
   );
 }
 
+function ClientFeedback() {
+  return (
+    <section className="client-feedback section-wrap" data-reveal>
+      <div className="client-feedback__heading">
+        <p className="client-feedback__eyebrow">Client feedback</p>
+        <h2>Feedback from our clients</h2>
+        <p>We’ll share each client’s words here once their feedback and attribution are approved.</p>
+      </div>
+      <div className="client-feedback__grid">
+        {clientOrganizations.map((client, index) => (
+          <article
+            className="client-feedback__card"
+            data-reveal
+            style={{ "--reveal-delay": `${index * 100}ms` }}
+            key={client.name}
+          >
+            <div className={`client-feedback__monogram client-feedback__monogram--${index + 1}`} aria-hidden="true">
+              {client.initials}
+            </div>
+            <p className="client-feedback__type">Client organization</p>
+            <h3>{client.name}</h3>
+            <p className="client-feedback__pending">Testimonial pending client approval</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
@@ -705,6 +740,7 @@ function HomePage() {
       <Services />
       <FeatureSections />
       <ClientValues />
+      <ClientFeedback />
       <Contact />
       <Partners />
     </>
