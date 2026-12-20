@@ -1226,7 +1226,7 @@ html.motion-ready .service-card.is-visible:focus-within {
 
 .client-feedback__card {
   display: grid;
-  min-height: 190px;
+  min-height: 310px;
   grid-template-columns: 58px minmax(0, 1fr);
   align-content: start;
   align-items: center;
@@ -1279,13 +1279,23 @@ html.motion-ready .service-card.is-visible:focus-within {
   line-height: 1.35;
 }
 
+.client-feedback__quote {
+  grid-column: 1 / -1;
+  margin: 18px 0 0;
+  color: #485b5e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .client-feedback__pending {
   grid-column: 1 / -1;
-  margin: 16px 0 0;
-  padding-top: 13px;
+  margin: 12px 0 0;
+  padding-top: 11px;
   border-top: 1px solid #e5eeee;
-  color: #748083;
-  font-size: 12px;
+  color: #8a5922;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1.5;
 }
 

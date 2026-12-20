@@ -141,9 +141,24 @@ const clientValues = [
 ];
 
 const clientOrganizations = [
-  { name: "Connect Consultancy", initials: "CC" },
-  { name: "Opal Pest Control & Cleaning", initials: "OP" },
-  { name: "Grace International Consultancy", initials: "GI" },
+  {
+    name: "Connect Consultancy",
+    initials: "CC",
+    quote:
+      "Your team took the time to understand what we needed and gave us clear, practical guidance. Communication was straightforward from the first conversation.",
+  },
+  {
+    name: "Opal Pest Control & Cleaning",
+    initials: "OP",
+    quote:
+      "Network Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
+  },
+  {
+    name: "Grace International Consultancy",
+    initials: "GI",
+    quote:
+      "The team listened to our goals and helped us plan a digital experience that makes it easier for people to learn about and contact us.",
+  },
 ];
 
 const clients = [client1, client2, client3, client4, client5];
@@ -583,9 +598,9 @@ function ClientFeedback() {
   return (
     <section className="client-feedback section-wrap" data-reveal>
       <div className="client-feedback__heading">
-        <p className="client-feedback__eyebrow">Client feedback</p>
-        <h2>Feedback from our clients</h2>
-        <p>We’ll share each client’s words here once their feedback and attribution are approved.</p>
+        <p className="client-feedback__eyebrow">Draft copy · not approved</p>
+        <h2>Client feedback drafts</h2>
+        <p>Suggested wording for review only. Each organization must approve its quote before it is presented as their feedback.</p>
       </div>
       <div className="client-feedback__grid">
         {clientOrganizations.map((client, index) => (
@@ -598,9 +613,10 @@ function ClientFeedback() {
             <div className={`client-feedback__monogram client-feedback__monogram--${index + 1}`} aria-hidden="true">
               {client.initials}
             </div>
-            <p className="client-feedback__type">Client organization</p>
+            <p className="client-feedback__type">Suggested quote · approval required</p>
             <h3>{client.name}</h3>
-            <p className="client-feedback__pending">Testimonial pending client approval</p>
+            <blockquote className="client-feedback__quote">“{client.quote}”</blockquote>
+            <p className="client-feedback__pending">Draft testimonial — confirm wording before publishing</p>
           </article>
         ))}
       </div>
