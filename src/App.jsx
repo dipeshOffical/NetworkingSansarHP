@@ -158,10 +158,10 @@ const clientOrganizations = [
       "Network Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
   },
   {
-    name: "Ganes",
+    name: "Ganesh",
     company: "Grace International Consultancy",
     role: "Client representative",
-    avatar: "ganes",
+    avatar: "ganesh",
     quote:
       "The team listened to our goals and helped us plan a digital experience that makes it easier for people to learn about and contact us.",
   },
