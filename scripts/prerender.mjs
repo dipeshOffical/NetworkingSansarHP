@@ -69,7 +69,7 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
   const organization = {
     "@type": "Organization",
     "@id": organizationId,
-    name: "Network Sansar",
+    name: "Net Working Sansar",
     url: siteOrigin,
     email: "sansarnetworking@gmail.com",
     telephone: ["+9779845150490", "+9779849102823"],
@@ -88,7 +88,7 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
     graph.push({
       "@type": "WebSite",
       "@id": `${siteOrigin}/#website`,
-      name: "Network Sansar",
+      name: "Net Working Sansar",
       url: siteOrigin,
       publisher: { "@id": organizationId },
     });
@@ -145,10 +145,10 @@ function createPageMetadata(
   const tags = [
     `<meta name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Network Sansar" />`,
+    `<meta property="og:site_name" content="Net Working Sansar" />`,
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
   ];
@@ -156,6 +156,19 @@ function createPageMetadata(
   if (url && indexable) {
     tags.push(`<link rel="canonical" href="${escapeHtml(url)}" />`);
     tags.push(`<meta property="og:url" content="${escapeHtml(url)}" />`);
+  }
+  if (siteOrigin) {
+    const imageUrl = `${siteOrigin}/og-net-working-sansar.png`;
+    tags.push(
+      `<meta property="og:image" content="${imageUrl}" />`,
+      `<meta property="og:image:secure_url" content="${imageUrl}" />`,
+      '<meta property="og:image:type" content="image/png" />',
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="630" />',
+      '<meta property="og:image:alt" content="Net Working Sansar — Your Digital Success Partner" />',
+      `<meta name="twitter:image" content="${imageUrl}" />`,
+      '<meta name="twitter:image:alt" content="Net Working Sansar — Your Digital Success Partner" />',
+    );
   }
 
   const structuredData = indexable
@@ -185,7 +198,7 @@ try {
         `<meta name="description" content="${escapeHtml(route.description)}" />`,
       )
       .replace(
-        "<!-- page-meta -->",
+        /<!-- page-meta-start -->[\s\S]*?<!-- page-meta-end -->/,
         createPageMetadata(route, routePath, siteUrl?.origin, { services }),
       );
 
@@ -231,8 +244,8 @@ try {
   await writeFile(path.join(outputDirectory, "robots.txt"), `${robotsLines.join("\n")}\n`);
 
   const notFoundRoute = {
-    title: "Page Not Found | Network Sansar",
-    description: "The requested Network Sansar page could not be found.",
+    title: "Page Not Found | Net Working Sansar",
+    description: "The requested Net Working Sansar page could not be found.",
     page: "not-found",
   };
   const notFoundMarkup = renderToString(createElement(App, { path: "/404/" }));
@@ -248,7 +261,7 @@ try {
         `<meta name="description" content="${escapeHtml(notFoundRoute.description)}" />`,
       )
       .replace(
-        "<!-- page-meta -->",
+        /<!-- page-meta-start -->[\s\S]*?<!-- page-meta-end -->/,
         createPageMetadata(notFoundRoute, "/404/", siteUrl?.origin, { indexable: false, services }),
       ),
   );

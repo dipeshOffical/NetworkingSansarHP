@@ -21,7 +21,7 @@ export const services = [
     description:
       "Custom websites, applications and software built around your business goals, with thoughtful experiences across devices.",
     intro:
-      "Build a digital product that works as beautifully behind the scenes as it does for the people who use it. Network Sansar helps businesses plan and develop web experiences and software tailored to their needs.",
+      "Build a digital product that works as beautifully behind the scenes as it does for the people who use it. Net Working Sansar helps businesses plan and develop web experiences and software tailored to their needs.",
     points: [
       "Responsive website and application development",
       "Custom software and business workflow solutions",
@@ -49,7 +49,7 @@ export const services = [
     description:
       "Cloud and DevOps support to help your applications deploy reliably and grow with your business.",
     intro:
-      "A dependable cloud foundation can make it easier to release and operate digital products. Network Sansar helps teams improve their cloud setup and development workflows as their needs evolve.",
+      "A dependable cloud foundation can make it easier to release and operate digital products. Net Working Sansar helps teams improve their cloud setup and development workflows as their needs evolve.",
     points: [
       "Cloud environment planning and configuration",
       "Deployment automation and CI/CD workflows",
@@ -91,7 +91,7 @@ export const services = [
     description:
       "Technology planning and IT consulting to help you choose practical next steps for your business.",
     intro:
-      "Choosing the right technology can be challenging. Network Sansar provides IT consulting to help clarify your requirements, evaluate options and plan digital work around your business priorities.",
+      "Choosing the right technology can be challenging. Net Working Sansar provides IT consulting to help clarify your requirements, evaluate options and plan digital work around your business priorities.",
     points: [
       "Technology needs and requirements discovery",
       "Digital project planning and solution guidance",
@@ -159,7 +159,7 @@ const clientOrganizations = [
     role: "Client representative",
     avatar: "meg-raj",
     quote:
-      "Network Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
+      "Net Working Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
   },
   {
     name: "Ganesh",
@@ -175,69 +175,69 @@ const clients = [client1, client2, client3, client4, client5];
 
 export const routes = {
   "/": {
-    title: "Network Sansar | Your Digital Success Partner",
+    title: "Net Working Sansar | Your Digital Success Partner",
     description:
-      "Network Sansar provides tailored web and mobile app development, UI/UX design, IT consulting, AI and cloud solutions for businesses.",
+      "Net Working Sansar provides tailored web and mobile app development, UI/UX design, IT consulting, AI and cloud solutions for businesses.",
     page: "home",
   },
   "/about/": {
-    title: "About Network Sansar | Digital Solutions in Nepal",
+    title: "About Net Working Sansar | Digital Solutions in Nepal",
     description:
-      "Meet Network Sansar, a technology partner for custom software, mobile apps, web design and practical IT consulting.",
+      "Meet Net Working Sansar, a technology partner for custom software, mobile apps, web design and practical IT consulting.",
     page: "about",
   },
   "/services/": {
-    title: "IT Services | Network Sansar",
+    title: "IT Services | Net Working Sansar",
     description:
       "Explore web and mobile app development, UI/UX design, IT consulting, AI-based digital solutions and cloud DevOps services.",
     page: "services",
   },
   "/services/full-stack-development/": {
-    title: "Full-Stack Development Services | Network Sansar",
+    title: "Full-Stack Development Services | Net Working Sansar",
     description:
-      "Explore custom website, web application and software development services from Network Sansar.",
+      "Explore custom website, web application and software development services from Net Working Sansar.",
     page: "service",
     serviceIndex: 0,
   },
   "/services/ai-digital-solutions/": {
-    title: "AI Digital Solutions | Network Sansar",
+    title: "AI Digital Solutions | Net Working Sansar",
     description:
-      "Discover practical AI features and digital workflows tailored to your business with Network Sansar.",
+      "Discover practical AI features and digital workflows tailored to your business with Net Working Sansar.",
     page: "service",
     serviceIndex: 1,
   },
   "/services/cloud-devops/": {
-    title: "Cloud Computing and DevOps | Network Sansar",
+    title: "Cloud Computing and DevOps | Net Working Sansar",
     description:
-      "Explore cloud setup, deployment automation and DevOps support for your applications from Network Sansar.",
+      "Explore cloud setup, deployment automation and DevOps support for your applications from Net Working Sansar.",
     page: "service",
     serviceIndex: 2,
   },
   "/services/mobile-app-development/": {
-    title: "Mobile App Development Services | Network Sansar",
+    title: "Mobile App Development Services | Net Working Sansar",
     description:
-      "Plan and build mobile app experiences designed around your users and business goals with Network Sansar.",
+      "Plan and build mobile app experiences designed around your users and business goals with Net Working Sansar.",
     page: "service",
     serviceIndex: 3,
   },
   "/services/ui-ux-design/": {
-    title: "UI/UX Design Services | Network Sansar",
+    title: "UI/UX Design Services | Net Working Sansar",
     description:
-      "Explore user-focused UI/UX design for websites and mobile apps from Network Sansar.",
+      "Explore user-focused UI/UX design for websites and mobile apps from Net Working Sansar.",
     page: "service",
     serviceIndex: 4,
   },
   "/services/it-consulting/": {
-    title: "IT Consulting Services | Network Sansar",
+    title: "IT Consulting Services | Net Working Sansar",
     description:
-      "Get practical IT consulting and technology planning tailored to your business priorities from Network Sansar.",
+      "Get practical IT consulting and technology planning tailored to your business priorities from Net Working Sansar.",
     page: "service",
     serviceIndex: 5,
   },
   "/contact/": {
-    title: "Contact Network Sansar | Let’s Collaborate",
+    title: "Contact Net Working Sansar | Let’s Collaborate",
     description:
-      "Contact Network Sansar to discuss a website, software, AI or cloud project for your business.",
+      "Contact Net Working Sansar to discuss a website, software, AI or cloud project for your business.",
     page: "contact",
   },
 };
@@ -329,8 +329,8 @@ function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="/" aria-label="Network Sansar home" onClick={closeMenu}>
-        <img src={logo} alt="Networking Sansar — Your Digital Success Partner" />
+      <a className="brand" href="/" aria-label="Net Working Sansar home" onClick={closeMenu}>
+        <img src={logo} alt="Net Working Sansar — Your Digital Success Partner" />
       </a>
       <button
         className="mobile-menu-toggle"
@@ -514,7 +514,7 @@ function FeatureSections() {
             Explore a wide range of tailored solutions designed to meet your unique business needs
           </p>
           <p>
-            Welcome to Network Sansar, where innovation meets excellence. As a leading tech company, we specialize in
+            Welcome to Net Working Sansar, where innovation meets excellence. As a leading tech company, we specialize in
             providing cutting-edge digital solutions tailored to meet the evolving needs of businesses. From custom
             software development and IT consulting to web and mobile app design, our team of experts is dedicated to
             delivering exceptional results.
@@ -787,7 +787,7 @@ function ClientValues() {
   return (
     <section className="client-values section-wrap" data-reveal>
       <div className="client-values__heading">
-        <p className="client-values__eyebrow">The Network Sansar approach</p>
+        <p className="client-values__eyebrow">The Net Working Sansar approach</p>
         <h2>What clients value</h2>
         <p>Our principles for making digital projects clearer, more collaborative, and ready for what’s next.</p>
       </div>
@@ -874,7 +874,7 @@ function Contact() {
 
   return (
     <section className="contact section-wrap" data-reveal>
-      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Network Sansar office in Gaindakot-2, Nawalparasi, near Namuna Boarding School">
+      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Net Working Sansar office in Gaindakot-2, Nawalparasi, near Namuna Boarding School">
         <div className="map-road map-road--one" />
         <div className="map-road map-road--two" />
         <div className="map-road map-road--three" />
@@ -934,7 +934,7 @@ function Footer() {
   return (
     <footer className="site-footer" data-reveal>
       <div className="site-footer__about">
-        <a href="/" aria-label="Network Sansar home"><img src={logo} alt="" /></a>
+        <a href="/" aria-label="Net Working Sansar home"><img src={logo} alt="" /></a>
         <p>With a commitment to excellence, we deliver advanced IT solutions designed to empower businesses in a competitive landscape.</p>
         <div className="social-links social-links--footer" aria-label="Social media">
           <a href="/contact/" aria-label="Facebook">f</a>
@@ -1010,7 +1010,7 @@ function AboutPage() {
       <PageIntro
         label="About Us"
         title="Technology shaped around your business"
-        description="Network Sansar helps businesses move forward with thoughtfully designed software and digital solutions."
+        description="Net Working Sansar helps businesses move forward with thoughtfully designed software and digital solutions."
       />
       <FeatureSections />
       <section className="section-wrap about-services">
@@ -1054,7 +1054,7 @@ function ServiceDetailPage({ service }) {
       <article className="service-detail section-wrap">
         <div className="service-detail__icon" data-reveal="left"><ServiceIcon kind={service.icon} /></div>
         <div className="service-detail__content" data-reveal="right">
-          <p className="page-intro__label">Network Sansar Services</p>
+          <p className="page-intro__label">Net Working Sansar Services</p>
           <h2>{service.title} for your business</h2>
           <p>{service.intro}</p>
           <h3>How we can help</h3>
@@ -1082,7 +1082,7 @@ function ContactPage() {
       <PageIntro
         label="Contact"
         title="Let’s talk about your project"
-        description="Get in touch with Network Sansar to discuss your goals and find a solution that fits."
+        description="Get in touch with Net Working Sansar to discuss your goals and find a solution that fits."
       />
       <Contact />
       <Partners />
@@ -1122,8 +1122,8 @@ export default function App({ path = "/" }) {
   const normalizedPath = normalizePath(path);
   const route = routes[normalizedPath];
   const metadata = route ?? {
-    title: "Page Not Found | Network Sansar",
-    description: "The requested Network Sansar page could not be found.",
+    title: "Page Not Found | Net Working Sansar",
+    description: "The requested Net Working Sansar page could not be found.",
   };
 
   return (
