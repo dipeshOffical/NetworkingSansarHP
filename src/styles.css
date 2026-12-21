@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
 :root {
   --font-body: "DM Sans", Arial, sans-serif;
   --font-display: "Space Grotesk", "DM Sans", Arial, sans-serif;
@@ -325,7 +341,8 @@ button {
 .hero__air-layer {
   position: absolute;
   border-radius: 50%;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
+  opacity: 0.48;
   pointer-events: none;
   transform-style: preserve-3d;
   will-change: transform;
@@ -351,7 +368,7 @@ button {
     inset 0 -18px 30px #4fc4ff12,
     0 0 34px #8af6ff1c;
   filter: blur(2px);
-  opacity: 0.85;
+  opacity: 0.6;
   transform: rotate(-11deg) translateZ(28px);
 }
 
@@ -361,7 +378,7 @@ button {
   background: linear-gradient(96deg, transparent 8%, #a4efff0d 34%, #c9ffff2c 52%, #70cfff1d 67%, transparent 92%);
   box-shadow: inset 0 1px 0 #d9ffff38, 0 0 24px #77deff18;
   filter: blur(3px);
-  opacity: 0.7;
+  opacity: 0.45;
   transform: rotate(9deg) translateZ(56px);
 }
 
@@ -373,7 +390,7 @@ button {
   background:
     radial-gradient(ellipse at 48% 50%, #28dafa28 0, transparent 55%),
     linear-gradient(112deg, transparent 26%, #58dcf30b 37%, #aaf8ff2b 45%, #67ddf52a 49%, #6f9dff18 56%, #4e72ff0d 62%, transparent 73%);
-  animation: hero-air-drift-one 12s ease-in-out infinite;
+  animation: hero-air-drift-one 42s ease-in-out infinite;
 }
 
 .hero__air-layer--two {
@@ -384,7 +401,7 @@ button {
   background:
     radial-gradient(ellipse at 52% 48%, #16c8e924 0, transparent 59%),
     linear-gradient(142deg, transparent 31%, #d2faff0d 41%, #a4f5ff25 48%, #56d9ef2a 52%, #638bff1d 60%, #315be610 68%, transparent 78%);
-  animation: hero-air-drift-two 16s ease-in-out -5s infinite;
+  animation: hero-air-drift-two 54s ease-in-out -5s infinite;
 }
 
 .hero__air-layer--three {
@@ -395,7 +412,7 @@ button {
   background:
     radial-gradient(ellipse at 48% 38%, #528bff24 0, transparent 63%),
     linear-gradient(8deg, transparent 35%, #8abaff08 43%, #72baff1c 49%, #547eff14 55%, transparent 66%);
-  animation: hero-air-drift-three 20s ease-in-out -9s infinite;
+  animation: hero-air-drift-three 66s ease-in-out -9s infinite;
 }
 
 .hero__network-lines path {
@@ -2470,7 +2487,7 @@ html.motion-ready .service-card.is-visible:focus-within {
   }
 
   .hero__air-layer {
-    opacity: 0.56;
+    opacity: 0.4;
   }
 
   .hero__copy {

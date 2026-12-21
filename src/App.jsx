@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import logo from "../assets/network-sansar-logo.png";
-import heroBackground from "../assets/hero-background.png";
-import heroRobot from "../assets/hero-robot.png";
+import heroBackground from "../assets/hero-background.webp";
+import heroRobot from "../assets/hero-robot.webp";
+import heroRobot480 from "../assets/hero-robot-480.webp";
+import heroRobot800 from "../assets/hero-robot-800.webp";
 import codeIcon from "../assets/service-code-icon.png";
 import client1 from "../Logo Client 1.png";
 import client2 from "../Logo Client 2.png";
@@ -455,6 +457,10 @@ function Hero() {
         <img
           className="hero__robot"
           src={heroRobot}
+          srcSet={`${heroRobot480} 480w, ${heroRobot800} 800w, ${heroRobot} 1555w`}
+          sizes="(max-width: 768px) 100vw, 900px"
+          width="1555"
+          height="768"
           alt="A friendly robot working on a laptop"
           fetchpriority="high"
         />

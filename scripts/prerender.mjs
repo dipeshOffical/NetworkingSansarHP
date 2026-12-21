@@ -190,6 +190,18 @@ try {
       );
 
     html = replaceAssetUrls(html);
+    if (routePath === "/") {
+      const heroBackgroundPath = getBuiltAssetPath("assets/hero-background.webp");
+      if (!heroBackgroundPath) {
+        throw new Error("Could not find the built hero background asset");
+      }
+      html = html.replace(
+        "<!-- hero-background-preload -->",
+        `<link rel="preload" as="image" href="${heroBackgroundPath}" fetchpriority="high" />`,
+      );
+    } else {
+      html = html.replace("<!-- hero-background-preload -->", "");
+    }
     const pageDirectory =
       routePath === "/"
         ? outputDirectory
