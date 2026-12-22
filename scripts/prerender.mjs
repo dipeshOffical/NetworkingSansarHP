@@ -9,15 +9,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "dist");
 const environment = loadEnv("production", root, "");
 const configuredSiteUrl = process.env.SITE_URL || environment.SITE_URL;
-const siteUrl = configuredSiteUrl ? new URL(configuredSiteUrl) : null;
+if (!configuredSiteUrl) {
+  throw new Error("SITE_URL is required to generate production SEO metadata and sitemap.xml");
+}
+const siteUrl = new URL(configuredSiteUrl);
 if (
-  siteUrl &&
-  (!["https:", "http:"].includes(siteUrl.protocol) ||
-    siteUrl.pathname !== "/" ||
-    siteUrl.search ||
-    siteUrl.hash)
+  siteUrl.protocol !== "https:" ||
+  siteUrl.pathname !== "/" ||
+  siteUrl.search ||
+  siteUrl.hash
 ) {
-  throw new Error("SITE_URL must be an origin such as https://example.com");
+  throw new Error("SITE_URL must be an HTTPS origin such as https://example.com");
 }
 const shell = await readFile(path.join(outputDirectory, "index.html"), "utf8");
 const manifest = JSON.parse(
@@ -223,24 +225,19 @@ try {
     await writeFile(path.join(pageDirectory, "index.html"), html);
   }
 
-  const robotsLines = ["User-agent: *", "Allow: /"];
-  if (siteUrl) {
-    const sitemap = `${siteUrl.origin}/sitemap.xml`;
-    robotsLines.push(`Sitemap: ${sitemap}`);
-    const sitemapEntries = Object.keys(routes)
-      .map((routePath) => `  <url><loc>${escapeHtml(`${siteUrl.origin}${routePath}`)}</loc></url>`)
-      .join("\n");
-    const sitemapXml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      sitemapEntries,
-      "</urlset>",
-      "",
-    ].join("\n");
-    await writeFile(path.join(outputDirectory, "sitemap.xml"), sitemapXml);
-  } else {
-    console.warn("SITE_URL is not set; canonical URLs and sitemap.xml were skipped.");
-  }
+  const sitemap = `${siteUrl.origin}/sitemap.xml`;
+  const robotsLines = ["User-agent: *", "Allow: /", `Sitemap: ${sitemap}`];
+  const sitemapEntries = Object.keys(routes)
+    .map((routePath) => `  <url><loc>${escapeHtml(`${siteUrl.origin}${routePath}`)}</loc></url>`)
+    .join("\n");
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    sitemapEntries,
+    "</urlset>",
+    "",
+  ].join("\n");
+  await writeFile(path.join(outputDirectory, "sitemap.xml"), sitemapXml);
   await writeFile(path.join(outputDirectory, "robots.txt"), `${robotsLines.join("\n")}\n`);
 
   const notFoundRoute = {
