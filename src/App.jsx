@@ -12,10 +12,12 @@ import client4 from "../Logo Client 4.png";
 import client5 from "../Logo Client 5.png";
 
 const InnovationScene = lazy(() => import("./InnovationScene.jsx"));
+const HeroScene = lazy(() => import("./HeroScene.jsx"));
 
 export const services = [
   {
     title: "Full-Stack Development",
+    tag: "Web & Software",
     icon: "code",
     href: "/services/full-stack-development/",
     description:
@@ -30,6 +32,7 @@ export const services = [
   },
   {
     title: "AI Based Digital Solutions",
+    tag: "Applied AI",
     icon: "ai",
     href: "/services/ai-digital-solutions/",
     description:
@@ -44,6 +47,7 @@ export const services = [
   },
   {
     title: "Cloud Computing and DevOps",
+    tag: "Cloud & Scale",
     icon: "cloud",
     href: "/services/cloud-devops/",
     description:
@@ -58,6 +62,7 @@ export const services = [
   },
   {
     title: "Mobile App Development",
+    tag: "iOS & Android",
     icon: "mobile",
     href: "/services/mobile-app-development/",
     description:
@@ -72,6 +77,7 @@ export const services = [
   },
   {
     title: "UI/UX Design",
+    tag: "Product Design",
     icon: "design",
     href: "/services/ui-ux-design/",
     description:
@@ -86,6 +92,7 @@ export const services = [
   },
   {
     title: "IT Consulting",
+    tag: "Tech Strategy",
     icon: "consulting",
     href: "/services/it-consulting/",
     description:
@@ -160,14 +167,6 @@ const clientOrganizations = [
     avatar: "meg-raj",
     quote:
       "Net Working Sansar helped us think through how our online presence can better support customer enquiries. The recommendations were clear and easy for our team to act on.",
-  },
-  {
-    name: "Ganesh",
-    company: "Grace International Consultancy",
-    role: "Client representative",
-    avatar: "ganesh",
-    quote:
-      "The team listened to our goals and helped us plan a digital experience that makes it easier for people to learn about and contact us.",
   },
 ];
 
@@ -247,7 +246,7 @@ function normalizePath(path) {
   return `/${path.replace(/^\/+|\/+$/g, "")}/`;
 }
 
-function RevealAnimations() {
+function RevealAnimations({ routeKey }) {
   useEffect(() => {
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -266,7 +265,7 @@ function RevealAnimations() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
     );
 
     document.documentElement.classList.add("motion-ready");
@@ -276,9 +275,46 @@ function RevealAnimations() {
       observer.disconnect();
       document.documentElement.classList.remove("motion-ready");
     };
-  }, []);
+  }, [routeKey]);
 
   return null;
+}
+
+function TiltCard({ as: Tag = "article", className = "", children, ...props }) {
+  function handlePointerMove(event) {
+    if (
+      event.pointerType === "touch" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 7.5;
+    const rotateX = (0.5 - y) * 7.5;
+
+    event.currentTarget.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--spot-x", `${(x * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty("--spot-y", `${(y * 100).toFixed(1)}%`);
+  }
+
+  function handlePointerLeave(event) {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  }
+
+  return (
+    <Tag
+      className={`tilt-card ${className}`.trim()}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      {...props}
+    >
+      {children}
+    </Tag>
+  );
 }
 
 function PageMeta({ metadata }) {
@@ -304,31 +340,117 @@ function ServiceIcon({ kind }) {
   if (kind === "code") {
     return <img src={codeIcon} alt="" />;
   }
-  const symbols = {
-    ai: "AI",
-    cloud: "☁",
-    mobile: "▯",
-    design: "✎",
-    consulting: "◎",
+  const icons = {
+    ai: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 2.5 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5Z" />
+        <path d="m18.5 15.5.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" />
+      </svg>
+    ),
+    cloud: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.5 18.5h9.2a4.3 4.3 0 0 0 .5-8.6A5.8 5.8 0 0 0 6 8.6a4.8 4.8 0 0 0 1.5 9.9Z" />
+      </svg>
+    ),
+    mobile: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+        <path d="M10.5 5.5h3M11 18.5h2" />
+      </svg>
+    ),
+    design: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5 20.5 12 12 20.5 3.5 12 12 3.5Z" />
+        <circle cx="12" cy="12" r="2.8" />
+      </svg>
+    ),
+    consulting: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m15.2 8.8-2 5.4-5.4 2 2-5.4 5.4-2Z" />
+      </svg>
+    ),
   };
   return (
     <span className={`service-icon__symbol service-icon__symbol--${kind}`} aria-hidden="true">
-      {symbols[kind]}
+      {icons[kind]}
     </span>
   );
 }
 
-function Header() {
+function ReasonIcon({ title }) {
+  const map = {
+    "Tailored Solutions": (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h2m4 0h10" />
+        <circle cx="16" cy="7" r="2.2" />
+        <circle cx="8" cy="17" r="2.2" />
+      </svg>
+    ),
+    "Expert Team": (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4" />
+      </svg>
+    ),
+    "Cutting-Edge Technology": (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="6" width="12" height="12" rx="3" />
+        <path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3" />
+      </svg>
+    ),
+    "Customer-Centric Approach": (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" />
+      </svg>
+    ),
+  };
+  return <span className="reason__icon" aria-hidden="true">{map[title]}</span>;
+}
+
+function Header({ currentPath, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setMobileOpen(false);
+  }, [currentPath]);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [currentPath]);
 
   const closeMenu = () => {
     setMenuOpen(false);
     setMobileOpen(false);
   };
 
+  const isServicesActive = currentPath === "/services/" || currentPath.startsWith("/services/");
+
   return (
     <header className="site-header">
+      <span className="header-progress" ref={progressRef} aria-hidden="true" />
       <a className="brand" href="/" aria-label="Net Working Sansar home" onClick={closeMenu}>
         <img src={logo} alt="Net Working Sansar — Your Digital Success Partner" />
       </a>
@@ -344,38 +466,64 @@ function Header() {
         <span />
       </button>
       <nav className={`main-nav${mobileOpen ? " main-nav--open" : ""}`} aria-label="Main navigation">
-        <a href="/" onClick={closeMenu}>Home</a>
-        <a href="/about/" onClick={closeMenu}>About Us</a>
+        <a href="/" className={currentPath === "/" ? "is-active" : undefined} onClick={closeMenu}>Home</a>
+        <a href="/about/" className={currentPath === "/about/" ? "is-active" : undefined} onClick={closeMenu}>About Us</a>
         <div className="nav-dropdown">
           <button
             type="button"
-            className="nav-dropdown__toggle"
+            className={`nav-dropdown__toggle${isServicesActive ? " is-active" : ""}`}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            Services <span className="chevron" aria-hidden="true" />
+            Services <span className={`chevron${menuOpen ? " chevron--open" : ""}`} aria-hidden="true" />
           </button>
           {menuOpen && (
             <div className="nav-dropdown__menu">
-              <a href="/services/" onClick={closeMenu}>All Services</a>
+              <a href="/services/" className={currentPath === "/services/" ? "is-active" : undefined} onClick={closeMenu}>All Services</a>
               {services.map((service) => (
-                <a href={service.href} onClick={closeMenu} key={service.href}>{service.title}</a>
+                <a
+                  href={service.href}
+                  className={currentPath === service.href ? "is-active" : undefined}
+                  onClick={closeMenu}
+                  key={service.href}
+                >
+                  {service.title}
+                </a>
               ))}
             </div>
           )}
         </div>
-        <a href="/contact/" onClick={closeMenu}>Contact Us</a>
+        <a href="/contact/" className={currentPath === "/contact/" ? "is-active" : undefined} onClick={closeMenu}>Contact Us</a>
+        <a className="header-cta header-cta--mobile" href="/contact/" onClick={closeMenu}>
+          Start a Project <ArrowIcon />
+        </a>
       </nav>
-      <div className="social-links" aria-label="Social media">
-        <a href="/contact/" aria-label="Facebook">f</a>
-        <a href="/contact/" aria-label="Instagram" className="social-links__instagram">◎</a>
-        <a href="/contact/" aria-label="LinkedIn">in</a>
+      <div className="header-actions">
+        <a
+          className="header-cta"
+          href="/contact/"
+          onClick={(event) => {
+            closeMenu();
+            if (onNavigate) onNavigate(event, "/contact/");
+          }}
+        >
+          Start a Project <ArrowIcon />
+        </a>
       </div>
     </header>
   );
 }
 
 function Hero() {
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSceneReady(true);
+    }
+  }, []);
+
   function handlePointerMove(event) {
     if (
       event.pointerType === "touch" ||
@@ -388,11 +536,15 @@ function Hero() {
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
 
-    event.currentTarget.style.setProperty("--pointer-x", `${x * 10}px`);
-    event.currentTarget.style.setProperty("--pointer-y", `${y * 8}px`);
+    pointerRef.current.x = x * 2;
+    pointerRef.current.y = y * 2;
+    event.currentTarget.style.setProperty("--pointer-x", `${x * 16}px`);
+    event.currentTarget.style.setProperty("--pointer-y", `${y * 12}px`);
   }
 
   function resetPointerPosition(event) {
+    pointerRef.current.x = 0;
+    pointerRef.current.y = 0;
     event.currentTarget.style.setProperty("--pointer-x", "0px");
     event.currentTarget.style.setProperty("--pointer-y", "0px");
   }
@@ -404,6 +556,12 @@ function Hero() {
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointerPosition}
     >
+      {sceneReady && (
+        <Suspense fallback={null}>
+          <HeroScene pointer={pointerRef} />
+        </Suspense>
+      )}
+      <div className="hero__grid-overlay" aria-hidden="true" />
       <svg className="hero__network" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="hero-node-sphere" cx="30%" cy="26%" r="76%">
@@ -440,7 +598,10 @@ function Hero() {
         <span className="hero__air-layer hero__air-layer--three" />
       </div>
       <div className="hero__copy">
-        <span className="hero__tag">Full-Stack Development</span>
+        <span className="hero__tag">
+          <i className="hero__tag-dot" aria-hidden="true" />
+          Full-Stack · AI · Cloud · Design
+        </span>
         <h1>
           Empowering Businesses
           <br className="hero__mobile-break" />
@@ -448,9 +609,12 @@ function Hero() {
           <br className="hero__desktop-break" />
           {" "}Cutting-Edge <span>IT Solutions</span>
         </h1>
+        <p className="hero__lead">
+          We craft custom web applications, intelligent AI workflows, and resilient cloud systems built to move your business forward.
+        </p>
         <div className="hero__actions">
-          <a className="button button--light" href="/contact/">Get in Touch</a>
-          <a className="button button--outline" href="/services/">Overview All Services</a>
+          <a className="button button--accent" href="/contact/">Get in Touch <ArrowIcon /></a>
+          <a className="button button--glass" href="/services/">Explore All Services</a>
         </div>
       </div>
       <div className="hero__artwork">
@@ -465,7 +629,18 @@ function Hero() {
           fetchpriority="high"
         />
       </div>
-      <a className="hero__scroll" href="/services/" aria-label="View our services">
+      <div className="hero__ribbon" aria-label="Core capabilities">
+        <span>Custom Software</span>
+        <i aria-hidden="true" />
+        <span>Applied AI</span>
+        <i aria-hidden="true" />
+        <span>Cloud &amp; DevOps</span>
+        <i aria-hidden="true" />
+        <span>Mobile &amp; UI/UX</span>
+        <i aria-hidden="true" />
+        <span>Long-Term Support</span>
+      </div>
+      <a className="hero__scroll" href="#solutions" aria-label="Scroll to solutions">
         <span />
       </a>
     </section>
@@ -474,31 +649,41 @@ function Hero() {
 
 function Services() {
   return (
-    <section className="services section-wrap" data-reveal>
-      <div className="section-heading">
-        <div>
-          <h2>Solutions We Provide</h2>
-          <p>Explore web, mobile, design and technology services tailored to your business needs</p>
-        </div>
-        <a className="button button--primary" href="/services/">Overview All Services</a>
+    <section id="solutions" className="services-band" data-reveal>
+      <div className="ambient-aura ambient-aura--services" aria-hidden="true">
+        <span className="ambient-aura__orb ambient-aura__orb--one" />
+        <span className="ambient-aura__orb ambient-aura__orb--two" />
+        <span className="ambient-aura__orb ambient-aura__orb--three" />
       </div>
-      <div className="services-grid">
-        {services.map((service, index) => (
-          <article
-            className="service-card"
-            data-reveal
-            style={{ "--reveal-delay": `${Math.min(index, 5) * 70}ms` }}
-            key={service.href}
-          >
-            <span className="service-card__number">{String(index + 1).padStart(2, "0")}</span>
-            <div className="service-card__icon"><ServiceIcon kind={service.icon} /></div>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-            <a className="service-card__link" href={service.href}>
-              Read More <span><ArrowIcon /></span>
-            </a>
-          </article>
-        ))}
+      <div className="services section-wrap">
+        <div className="section-heading">
+          <div>
+            <p className="section-eyebrow">Capabilities</p>
+            <h2>Solutions We Provide</h2>
+            <p>Explore web, mobile, design and technology services tailored to your business needs</p>
+          </div>
+          <a className="button button--primary" href="/services/">Overview All Services <ArrowIcon /></a>
+        </div>
+        <div className="services-grid">
+          {services.map((service, index) => (
+            <TiltCard
+              className={`service-card service-card--${service.icon}`}
+              data-reveal
+              style={{ "--reveal-delay": `${Math.min(index, 5) * 65}ms` }}
+              key={service.href}
+            >
+              <div className="service-card__head">
+                <div className="service-card__icon"><ServiceIcon kind={service.icon} /></div>
+                <span className="service-card__tag">{service.tag}</span>
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a className="service-card__link" href={service.href}>
+                Explore Service <span><ArrowIcon /></span>
+              </a>
+            </TiltCard>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -509,106 +694,42 @@ function FeatureSections() {
     <section className="features-band">
       <article className="feature-panel feature-panel--intro" data-reveal="left">
         <div className="feature-panel__copy">
+          <p className="section-eyebrow section-eyebrow--light">Vision &amp; Craft</p>
           <h2>Innovating Today, Shaping Tomorrow</h2>
           <p className="feature-panel__eyebrow">
-            Explore a wide range of tailored solutions designed to meet your unique business needs
+            Engineering reliable digital systems built for long-term business growth
           </p>
           <p>
-            Welcome to Net Working Sansar, where innovation meets excellence. As a leading tech company, we specialize in
-            providing cutting-edge digital solutions tailored to meet the evolving needs of businesses. From custom
-            software development and IT consulting to web and mobile app design, our team of experts is dedicated to
-            delivering exceptional results.
+            Welcome to Net Working Sansar, where innovation meets excellence. As a dedicated technology partner, we
+            specialize in delivering resilient digital solutions tailored to the evolving needs of modern businesses.
+            From custom software and AI workflows to cloud infrastructure and design, our team builds systems meant to
+            last.
           </p>
-          <a className="button button--primary" href="/contact/">Get in Touch</a>
+          <a className="button button--accent" href="/contact/">Get in Touch <ArrowIcon /></a>
         </div>
         <InnovationArtwork />
       </article>
       <article className="feature-panel feature-panel--reasons" data-reveal="right">
-        <WhyFitArtwork />
-        <div className="feature-panel__copy">
-          <h2>Why We’re the Perfect Fit for You</h2>
-          <p className="feature-panel__eyebrow">
-            Explore a wide range of tailored solutions designed to meet your unique business needs
-          </p>
-          <div className="reasons-grid">
-            {reasons.map((reason) => (
-              <div className="reason" key={reason.title}>
-                <span className="reason__icon" aria-hidden="true">{reason.icon}</span>
-                <h3>{reason.title}</h3>
-                <p>{reason.text}</p>
-              </div>
-            ))}
+        <div className="reasons-header">
+          <div>
+            <p className="section-eyebrow section-eyebrow--light">Why Net Working Sansar</p>
+            <h2>Built for Reliability, Designed for the Long Run</h2>
           </div>
+          <p className="feature-panel__eyebrow">
+            Four pillars that guide every engagement—from architecture and design to deployment and ongoing support.
+          </p>
+        </div>
+        <div className="reasons-grid">
+          {reasons.map((reason) => (
+            <div className="reason" key={reason.title}>
+              <ReasonIcon title={reason.title} />
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </div>
+          ))}
         </div>
       </article>
     </section>
-  );
-}
-
-function WhyFitArtwork() {
-  return (
-    <div className="feature-art feature-art--reasons" aria-hidden="true">
-      <svg className="fit-art__routes" viewBox="0 0 400 260" preserveAspectRatio="none">
-        <path className="fit-art__route fit-art__route--tailored" d="M112 58C132 56 142 71 158 94" />
-        <path className="fit-art__route fit-art__route--expert" d="M288 58C268 56 258 71 242 94" />
-        <path className="fit-art__route fit-art__route--future" d="M112 202C132 204 142 189 158 166" />
-        <path className="fit-art__route fit-art__route--people" d="M288 202C268 204 258 189 242 166" />
-        <circle className="fit-art__route-dot fit-art__route-dot--tailored" cx="158" cy="94" r="3" />
-        <circle className="fit-art__route-dot fit-art__route-dot--expert" cx="242" cy="94" r="3" />
-        <circle className="fit-art__route-dot fit-art__route-dot--future" cx="158" cy="166" r="3" />
-        <circle className="fit-art__route-dot fit-art__route-dot--people" cx="242" cy="166" r="3" />
-      </svg>
-      <div className="fit-art__orbit" aria-hidden="true">
-        <i />
-      </div>
-      <div className="fit-art__core">
-        <span className="fit-art__core-mark">
-          <svg viewBox="0 0 32 32">
-            <path d="M16 2.5c2.5 7 4 8.5 11 11-7 2.5-8.5 4-11 11-2.5-7-4-8.5-11-11 7-2.5 8.5-4 11-11Z" />
-            <circle cx="16" cy="13.5" r="2" />
-          </svg>
-        </span>
-        <span className="fit-art__core-label">THE PERFECT FIT</span>
-        <strong>Built around you</strong>
-      </div>
-      <div className="fit-art__node fit-art__node--tailored">
-        <span className="fit-art__node-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 7h10M18 7h2M4 17h2m4 0h10" />
-            <circle cx="16" cy="7" r="2" />
-            <circle cx="8" cy="17" r="2" />
-          </svg>
-        </span>
-        <span className="fit-art__node-copy"><strong>Tailored</strong><small>for your goals</small></span>
-      </div>
-      <div className="fit-art__node fit-art__node--expert">
-        <span className="fit-art__node-icon">
-          <svg viewBox="0 0 24 24">
-            <circle cx="9" cy="8" r="3" />
-            <path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4" />
-          </svg>
-        </span>
-        <span className="fit-art__node-copy"><strong>Expert team</strong><small>ideas in sync</small></span>
-      </div>
-      <div className="fit-art__node fit-art__node--future">
-        <span className="fit-art__node-icon">
-          <svg viewBox="0 0 24 24">
-            <rect x="6" y="6" width="12" height="12" rx="3" />
-            <path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3M10 10h4v4h-4z" />
-          </svg>
-        </span>
-        <span className="fit-art__node-copy"><strong>Future-ready</strong><small>ready to evolve</small></span>
-      </div>
-      <div className="fit-art__node fit-art__node--people">
-        <span className="fit-art__node-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" />
-            <path d="M7.5 12h2l1.2-2.2 2.1 4.4 1.3-2.2h2.4" />
-          </svg>
-        </span>
-        <span className="fit-art__node-copy"><strong>People first</strong><small>you come first</small></span>
-      </div>
-    </div>
   );
 }
 
@@ -647,6 +768,25 @@ function InnovationArtwork() {
     return () => observer.disconnect();
   }, []);
 
+  function handleArtPointerMove(event) {
+    if (
+      event.pointerType === "touch" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.setProperty("--art-rx", `${(-y * 10).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--art-ry", `${(x * 12).toFixed(2)}deg`);
+  }
+
+  function handleArtPointerLeave(event) {
+    event.currentTarget.style.setProperty("--art-rx", "5deg");
+    event.currentTarget.style.setProperty("--art-ry", "-7deg");
+  }
+
   const loadScene = isNearViewport && motionAllowed;
 
   return (
@@ -654,6 +794,8 @@ function InnovationArtwork() {
       ref={artworkRef}
       className="feature-art feature-art--innovation"
       aria-hidden="true"
+      onPointerMove={handleArtPointerMove}
+      onPointerLeave={handleArtPointerLeave}
     >
       {loadScene && (
         <Suspense fallback={null}>
@@ -785,28 +927,34 @@ function ClientValueIllustration({ type }) {
 
 function ClientValues() {
   return (
-    <section className="client-values section-wrap" data-reveal>
-      <div className="client-values__heading">
-        <p className="client-values__eyebrow">The Net Working Sansar approach</p>
-        <h2>What clients value</h2>
-        <p>Our principles for making digital projects clearer, more collaborative, and ready for what’s next.</p>
+    <section className="client-values-band" data-reveal>
+      <div className="ambient-aura ambient-aura--values" aria-hidden="true">
+        <span className="ambient-aura__orb ambient-aura__orb--one" />
+        <span className="ambient-aura__orb ambient-aura__orb--two" />
       </div>
-      <div className="client-values__grid">
-        {clientValues.map((value, index) => (
-          <article
-            className="client-values__card"
-            data-reveal
-            style={{ "--reveal-delay": `${index * 100}ms` }}
-            key={value.step}
-          >
-            <div className={`client-values__illustration client-values__illustration--${value.illustration}`} aria-hidden="true">
-              <ClientValueIllustration type={value.illustration} />
-            </div>
-            <p className="client-values__step">{value.step}</p>
-            <h3>{value.title}</h3>
-            <p className="client-values__description">{value.text}</p>
-          </article>
-        ))}
+      <div className="client-values section-wrap">
+        <div className="client-values__heading">
+          <p className="client-values__eyebrow">The Net Working Sansar approach</p>
+          <h2>What clients value</h2>
+          <p>Our principles for making digital projects clearer, more collaborative, and ready for what’s next.</p>
+        </div>
+        <div className="client-values__grid">
+          {clientValues.map((value, index) => (
+            <TiltCard
+              className="client-values__card"
+              data-reveal
+              style={{ "--reveal-delay": `${index * 90}ms` }}
+              key={value.step}
+            >
+              <div className={`client-values__illustration client-values__illustration--${value.illustration}`} aria-hidden="true">
+                <ClientValueIllustration type={value.illustration} />
+              </div>
+              <p className="client-values__step">{value.step}</p>
+              <h3>{value.title}</h3>
+              <p className="client-values__description">{value.text}</p>
+            </TiltCard>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -814,31 +962,33 @@ function ClientValues() {
 
 function ClientFeedback() {
   return (
-    <section className="client-feedback section-wrap" data-reveal>
-      <div className="client-feedback__heading">
-        <p className="client-feedback__eyebrow">Client testimonials</p>
-        <h2>Feedback from our clients</h2>
-        <p>A few words from the people behind our client partnerships.</p>
-      </div>
-      <div className="client-feedback__grid">
-        {clientOrganizations.map((client, index) => (
-          <article
-            className="client-feedback__card"
-            data-reveal
-            style={{ "--reveal-delay": `${index * 100}ms` }}
-            key={client.company}
-          >
-            <div className="client-feedback__person">
-              <ClientAvatar name={client.name} variant={client.avatar} />
-              <div>
-                <p className="client-feedback__type">{client.role}</p>
-                <h3>{client.name}</h3>
-                <p className="client-feedback__company">{client.company}</p>
+    <section className="client-feedback-band" data-reveal>
+      <div className="client-feedback section-wrap">
+        <div className="client-feedback__heading">
+          <p className="client-feedback__eyebrow">Client testimonials</p>
+          <h2>Feedback from our clients</h2>
+          <p>A few words from the people behind our long-term client partnerships.</p>
+        </div>
+        <div className="client-feedback__grid">
+          {clientOrganizations.map((client, index) => (
+            <article
+              className="client-feedback__card"
+              data-reveal
+              style={{ "--reveal-delay": `${index * 100}ms` }}
+              key={client.company}
+            >
+              <div className="client-feedback__person">
+                <ClientAvatar name={client.name} variant={client.avatar} />
+                <div>
+                  <p className="client-feedback__type">{client.role}</p>
+                  <h3>{client.name}</h3>
+                  <p className="client-feedback__company">{client.company}</p>
+                </div>
               </div>
-            </div>
-            <blockquote className="client-feedback__quote">“{client.quote}”</blockquote>
-          </article>
-        ))}
+              <blockquote className="client-feedback__quote">“{client.quote}”</blockquote>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -873,34 +1023,42 @@ function Contact() {
   }
 
   return (
-    <section className="contact section-wrap" data-reveal>
-      <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Net Working Sansar office in Gaindakot-2, Nawalparasi, near Namuna Boarding School">
-        <div className="map-road map-road--one" />
-        <div className="map-road map-road--two" />
-        <div className="map-road map-road--three" />
-        <div className="map-water" />
-        <span className="map-pin">●</span>
-        <span className="map-label">Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
+    <section className="contact-band" data-reveal>
+      <div className="ambient-aura ambient-aura--contact" aria-hidden="true">
+        <span className="ambient-aura__orb ambient-aura__orb--one" />
+        <span className="ambient-aura__orb ambient-aura__orb--two" />
       </div>
-      <div className="contact-card" data-reveal="right">
-        <h2>Drop Us a Message and Let’s Collaborate</h2>
-        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
-        <form onSubmit={handleSubmit}>
-          <label>
-            Full Name
-            <input name="name" type="text" autoComplete="name" required />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" autoComplete="email" required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="4" required />
-          </label>
-          <button className="button button--light" type="submit">Send Message</button>
-          {submitted && <p className="form-message" role="status">Thanks for reaching out. We’ll be in touch.</p>}
-        </form>
+      <div className="contact section-wrap">
+        <div className="contact__map" data-reveal="left" role="img" aria-label="Map showing the Net Working Sansar office in Gaindakot-2, Nawalparasi, near Namuna Boarding School">
+          <div className="map-road map-road--one" />
+          <div className="map-road map-road--two" />
+          <div className="map-road map-road--three" />
+          <div className="map-water" />
+          <span className="map-radar" aria-hidden="true" />
+          <span className="map-pin">●</span>
+          <span className="map-label">Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
+        </div>
+        <div className="contact-card" data-reveal="right">
+          <p className="section-eyebrow section-eyebrow--light">Let’s Build Together</p>
+          <h2>Drop Us a Message and Let’s Collaborate</h2>
+          <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
+          <form onSubmit={handleSubmit}>
+            <label>
+              Full Name
+              <input name="name" type="text" placeholder="Your name" autoComplete="name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="you@company.com" autoComplete="email" required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="4" placeholder="Tell us about your project, timeline, or goals..." required />
+            </label>
+            <button className="button button--accent" type="submit">Send Message <ArrowIcon /></button>
+            {submitted && <p className="form-message" role="status">Thanks for reaching out. We’ll be in touch.</p>}
+          </form>
+        </div>
       </div>
     </section>
   );
@@ -908,23 +1066,30 @@ function Contact() {
 
 function Partners() {
   return (
-    <section className="partners section-wrap">
-      <div className="section-title section-title--center">
-        <h2>Partner With</h2>
-        <p>Discover how we’ve helped businesses succeed with tailored tech solutions.</p>
-      </div>
-      <div className="partners__logos">
-        {clients.map((client, index) => (
-          <img
-            src={client}
-            alt={`Partner ${index + 1} logo`}
-            data-reveal
-            style={{ "--reveal-delay": `${index * 70}ms` }}
-            loading="lazy"
-            decoding="async"
-            key={client}
-          />
-        ))}
+    <section className="partners-band">
+      <div className="partners section-wrap">
+        <div className="section-title section-title--center">
+          <p className="section-eyebrow">Trusted Collaborations</p>
+          <h2>Partner With</h2>
+          <p>Businesses and institutions that have trusted us with their digital presence.</p>
+        </div>
+        <div className="partners__logos">
+          {clients.map((client, index) => (
+            <div
+              className="partner-tile"
+              data-reveal
+              style={{ "--reveal-delay": `${index * 65}ms` }}
+              key={client}
+            >
+              <img
+                src={client}
+                alt={`Partner ${index + 1} logo`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -932,38 +1097,52 @@ function Partners() {
 
 function Footer() {
   return (
-    <footer className="site-footer" data-reveal>
-      <div className="site-footer__about">
-        <a href="/" aria-label="Net Working Sansar home"><img src={logo} alt="" /></a>
-        <p>With a commitment to excellence, we deliver advanced IT solutions designed to empower businesses in a competitive landscape.</p>
-        <div className="social-links social-links--footer" aria-label="Social media">
-          <a href="/contact/" aria-label="Facebook">f</a>
-          <a href="/contact/" aria-label="Instagram">◎</a>
-          <a href="/contact/" aria-label="LinkedIn">in</a>
+    <footer className="site-footer-wrap" data-reveal>
+      <div className="footer-ribbon">
+        <div className="footer-ribbon__inner section-wrap">
+          <div className="footer-ribbon__brand">
+            <a href="/" aria-label="Net Working Sansar home"><img src={logo} alt="Net Working Sansar" /></a>
+            <p>With a commitment to excellence, we deliver resilient software, AI, and cloud solutions engineered to last.</p>
+          </div>
+          <div className="footer-ribbon__cta">
+            <span>Ready to launch your next digital initiative?</span>
+            <a className="button button--accent" href="/contact/">Start a Conversation <ArrowIcon /></a>
+          </div>
         </div>
       </div>
-      <div className="site-footer__column">
-        <h2>Links</h2>
-        <a href="/about/">About Us</a>
-        <a href="/services/">Services</a>
-        <a href="/contact/">Contact Us</a>
+      <div className="site-footer">
+        <div className="site-footer__about">
+          <h2>Connect</h2>
+          <p>Follow our work or reach out directly to discuss custom web, mobile, AI, or cloud projects.</p>
+          <div className="social-links social-links--footer" aria-label="Social media">
+            <a href="/contact/" aria-label="Facebook">f</a>
+            <a href="/contact/" aria-label="Instagram">◎</a>
+            <a href="/contact/" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div className="site-footer__column">
+          <h2>Links</h2>
+          <a href="/about/">About Us</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact Us</a>
+        </div>
+        <div className="site-footer__column">
+          <h2>Contact Info</h2>
+          <a href="tel:+9779845150490">+977 984 515 0490</a>
+          <a href="tel:+9779849102823">+977 984 910 2823</a>
+          <a href="mailto:sansarnetworking@gmail.com">sansarnetworking@gmail.com</a>
+          <span>Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
+        </div>
+        <div className="site-footer__column site-footer__newsletter">
+          <h2>Newsletter</h2>
+          <form onSubmit={(event) => event.preventDefault()}>
+            <label className="visually-hidden" htmlFor="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="Email Goes Here" required />
+            <button type="submit" aria-label="Subscribe"><ArrowIcon /></button>
+          </form>
+        </div>
+        <p className="site-footer__copyright">2024 © NetworkSansar. All Rights Reserved</p>
       </div>
-      <div className="site-footer__column">
-        <h2>Contact Info</h2>
-        <a href="tel:+9779845150490">+977 984 515 0490</a>
-        <a href="tel:+9779849102823">+977 984 910 2823</a>
-        <a href="mailto:sansarnetworking@gmail.com">sansarnetworking@gmail.com</a>
-        <span>Gaindakot-2, Nawalparasi, near Namuna Boarding School</span>
-      </div>
-      <div className="site-footer__column site-footer__newsletter">
-        <h2>Newsletter</h2>
-        <form onSubmit={(event) => event.preventDefault()}>
-          <label className="visually-hidden" htmlFor="newsletter-email">Email address</label>
-          <input id="newsletter-email" type="email" placeholder="Email Goes Here" required />
-          <button type="submit" aria-label="Subscribe"><ArrowIcon /></button>
-        </form>
-      </div>
-      <p className="site-footer__copyright">2024 © NetworkSansar. All Rights Reserved</p>
     </footer>
   );
 }
@@ -1119,8 +1298,54 @@ function RouteContent({ route }) {
 }
 
 export default function App({ path = "/" }) {
-  const normalizedPath = normalizePath(path);
-  const route = routes[normalizedPath];
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(path));
+
+  useEffect(() => {
+    const syncPath = () => setCurrentPath(normalizePath(window.location.pathname));
+    window.addEventListener("popstate", syncPath);
+
+    const handleLinkClick = (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const anchor = event.target.closest("a[href]");
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+      const url = new URL(anchor.href, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+
+      const nextPath = normalizePath(url.pathname);
+      if (!routes[nextPath]) return;
+
+      event.preventDefault();
+      if (nextPath !== normalizePath(window.location.pathname)) {
+        window.history.pushState({}, "", nextPath);
+        setCurrentPath(nextPath);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    document.addEventListener("click", handleLinkClick);
+    return () => {
+      window.removeEventListener("popstate", syncPath);
+      document.removeEventListener("click", handleLinkClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPath]);
+
+  const route = routes[currentPath];
   const metadata = route ?? {
     title: "Page Not Found | Net Working Sansar",
     description: "The requested Net Working Sansar page could not be found.",
@@ -1129,9 +1354,9 @@ export default function App({ path = "/" }) {
   return (
     <>
       <PageMeta metadata={metadata} />
-      <RevealAnimations />
-      <Header />
-      <main>
+      <RevealAnimations routeKey={currentPath} />
+      <Header currentPath={currentPath} />
+      <main key={currentPath} className="page-shell">
         <RouteContent route={route ?? { page: "not-found" }} />
       </main>
       <Footer />

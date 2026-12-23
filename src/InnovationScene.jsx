@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFINITIONS = [
   {
     name: "web",
-    color: "#4b78f4",
+    color: "#38bdf8",
     source: [-2.15, 1.11, -0.18],
     controlStart: [-1.52, 1.13, 0.08],
     controlEnd: [-1.24, 0.7, 0.2],
@@ -19,7 +19,7 @@ const ROUTE_DEFINITIONS = [
   },
   {
     name: "mobile",
-    color: "#22b6c8",
+    color: "#22d3ee",
     source: [2.15, 1.11, -0.18],
     controlStart: [1.52, 1.13, 0.08],
     controlEnd: [1.24, 0.7, 0.2],
@@ -27,7 +27,7 @@ const ROUTE_DEFINITIONS = [
   },
   {
     name: "ai",
-    color: "#8a70e8",
+    color: "#ff8a3d",
     source: [-2.15, -1.11, -0.18],
     controlStart: [-1.52, -1.13, 0.08],
     controlEnd: [-1.24, -0.7, 0.2],
@@ -35,7 +35,7 @@ const ROUTE_DEFINITIONS = [
   },
   {
     name: "cloud",
-    color: "#35a3d8",
+    color: "#818cf8",
     source: [2.15, -1.11, -0.18],
     controlStart: [1.52, -1.13, 0.08],
     controlEnd: [1.24, -0.7, 0.2],
@@ -102,6 +102,7 @@ function SolutionFlow() {
   const sourceNodes = useRef([]);
   const pulses = useRef([]);
   const hub = useRef(null);
+  const orbitRing = useRef(null);
 
   useFrame(({ clock }, delta) => {
     const time = clock.elapsedTime;
@@ -116,13 +117,19 @@ function SolutionFlow() {
 
     pulses.current.forEach((pulse, index) => {
       if (!pulse) return;
-      const progress = (time * 0.2 + index * 0.23) % 1;
+      const progress = (time * 0.22 + index * 0.23) % 1;
       pulse.position.copy(routes[index].curve.getPoint(progress));
       pulse.scale.setScalar(0.85 + Math.sin(time * 4 + index) * 0.15);
     });
 
     if (hub.current) {
       hub.current.scale.setScalar(1 + Math.sin(time * 0.8) * 0.05);
+      hub.current.rotation.y += delta * 0.28;
+    }
+
+    if (orbitRing.current) {
+      orbitRing.current.rotation.z += delta * 0.22;
+      orbitRing.current.rotation.x = 1.1 + Math.sin(time * 0.4) * 0.12;
     }
   });
 
@@ -183,7 +190,26 @@ function SolutionFlow() {
           </mesh>
         </group>
       ))}
+      <mesh ref={orbitRing}>
+        <torusGeometry args={[1.08, 0.011, 8, 64]} />
+        <meshBasicMaterial
+          color="#ff9f43"
+          transparent
+          opacity={0.34}
+          depthWrite={false}
+        />
+      </mesh>
       <group ref={hub}>
+        <mesh>
+          <icosahedronGeometry args={[0.38, 1]} />
+          <meshBasicMaterial
+            color="#38bdf8"
+            wireframe
+            transparent
+            opacity={0.28}
+            depthWrite={false}
+          />
+        </mesh>
         <mesh>
           <sphereGeometry args={[0.3, 18, 18]} />
           <meshBasicMaterial
