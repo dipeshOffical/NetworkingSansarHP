@@ -63,15 +63,25 @@ function getBuiltAssetPath(source) {
   return assetPaths.find(([manifestSource]) => manifestSource.endsWith(source))?.[1];
 }
 
-function createStructuredData(route, routePath, canonicalUrl, siteOrigin, services) {
+function createStructuredData(
+  route,
+  routePath,
+  canonicalUrl,
+  siteOrigin,
+  services,
+  productModules = [],
+) {
   if (!canonicalUrl || !siteOrigin) return null;
 
   const organizationId = `${siteOrigin}/#organization`;
+  const websiteId = `${siteOrigin}/#website`;
+  const softwareId = `${siteOrigin}/products/#consultancy-project-cms`;
   const logoPath = getBuiltAssetPath("assets/network-sansar-logo.png");
   const organization = {
     "@type": "Organization",
     "@id": organizationId,
     name: "Net Working Sansar",
+    alternateName: "Network Sansar",
     url: siteOrigin,
     email: "sansarnetworking@gmail.com",
     telephone: ["+9779845150490", "+9779849102823"],
@@ -83,16 +93,74 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
       addressRegion: "Nawalparasi",
       addressCountry: "NP",
     },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: "+9779845150490",
+        email: "sansarnetworking@gmail.com",
+        availableLanguage: ["English", "Nepali"],
+      },
+    ],
   };
-  const graph = [organization];
 
-  if (routePath === "/") {
+  const website = {
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: "Net Working Sansar",
+    url: siteOrigin,
+    publisher: { "@id": organizationId },
+  };
+
+  const pageTypeByRoute = {
+    home: "WebPage",
+    about: "AboutPage",
+    products: "CollectionPage",
+    services: "CollectionPage",
+    service: "WebPage",
+    contact: "ContactPage",
+  };
+
+  const webPage = {
+    "@type": pageTypeByRoute[route.page] ?? "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: route.title,
+    description: route.description,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    about: { "@id": organizationId },
+  };
+
+  const graph = [organization, website, webPage];
+
+  if (routePath === "/" || route.page === "products") {
     graph.push({
-      "@type": "WebSite",
-      "@id": `${siteOrigin}/#website`,
-      name: "Net Working Sansar",
-      url: siteOrigin,
+      "@type": "SoftwareApplication",
+      "@id": softwareId,
+      name: "Consultancy Project CMS",
+      alternateName: "Consultancy Management System",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: "https://consultancy-project-cms.pages.dev/",
+      description:
+        "White-label Consultancy Management System (CMS) for education, immigration, and advisory teams covering visitor intake, student enrollments, exam tracking, multi-stage visa pipelines, payments, and one-click Excel reports.",
+      featureList: productModules.map((mod) => mod.title),
+      creator: { "@id": organizationId },
       publisher: { "@id": organizationId },
+    });
+  }
+
+  if (route.page === "services") {
+    graph.push({
+      "@type": "ItemList",
+      name: "Net Working Sansar IT Services",
+      itemListElement: services.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.title,
+        url: `${siteOrigin}${item.href}`,
+      })),
     });
   }
 
@@ -104,11 +172,12 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
       description: service.description,
       url: canonicalUrl,
       provider: { "@id": organizationId },
+      areaServed: "NP",
     });
   }
 
   if (routePath !== "/") {
-    const breadcrumbs = [{ label: "Home", url: siteOrigin }];
+    const breadcrumbs = [{ label: "Home", url: `${siteOrigin}/` }];
     if (route.page === "service") {
       breadcrumbs.push(
         { label: "Services", url: `${siteOrigin}/services/` },
@@ -124,8 +193,11 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
       breadcrumbs.push({ label: labelByPage[route.page], url: canonicalUrl });
     }
 
+    const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+    webPage.breadcrumb = { "@id": breadcrumbId };
     graph.push({
       "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
       itemListElement: breadcrumbs.map((breadcrumb, index) => ({
         "@type": "ListItem",
         position: index + 1,
@@ -142,12 +214,13 @@ function createPageMetadata(
   route,
   routePath,
   siteOrigin,
-  { indexable = true, services = [] } = {},
+  { indexable = true, services = [], productModules = [] } = {},
 ) {
   const url = siteOrigin ? `${siteOrigin}${routePath}` : null;
   const tags = [
-    `<meta name="robots" content="${indexable ? "index, follow" : "noindex, nofollow"}" />`,
+    `<meta name="robots" content="${indexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, nofollow"}" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="Net Working Sansar" />`,
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
@@ -175,7 +248,7 @@ function createPageMetadata(
   }
 
   const structuredData = indexable
-    ? createStructuredData(route, routePath, url, siteOrigin, services)
+    ? createStructuredData(route, routePath, url, siteOrigin, services, productModules)
     : null;
   if (structuredData) {
     const serializedData = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
@@ -186,7 +259,12 @@ function createPageMetadata(
 }
 
 try {
-  const { default: App, routes, services } = await server.ssrLoadModule("/src/App.jsx");
+  const {
+    default: App,
+    routes,
+    services,
+    productModules,
+  } = await server.ssrLoadModule("/src/App.jsx");
 
   for (const [routePath, route] of Object.entries(routes)) {
     const markup = renderToString(createElement(App, { path: routePath }));
@@ -202,7 +280,7 @@ try {
       )
       .replace(
         /<!-- page-meta-start -->[\s\S]*?<!-- page-meta-end -->/,
-        createPageMetadata(route, routePath, siteUrl?.origin, { services }),
+        createPageMetadata(route, routePath, siteUrl?.origin, { services, productModules }),
       );
 
     html = replaceAssetUrls(html);
@@ -226,10 +304,14 @@ try {
     await writeFile(path.join(pageDirectory, "index.html"), html);
   }
 
+  const lastmod = new Date().toISOString().slice(0, 10);
   const sitemap = `${siteUrl.origin}/sitemap.xml`;
   const robotsLines = ["User-agent: *", "Allow: /", `Sitemap: ${sitemap}`];
   const sitemapEntries = Object.keys(routes)
-    .map((routePath) => `  <url><loc>${escapeHtml(`${siteUrl.origin}${routePath}`)}</loc></url>`)
+    .map(
+      (routePath) =>
+        `  <url>\n    <loc>${escapeHtml(`${siteUrl.origin}${routePath}`)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+    )
     .join("\n");
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -250,6 +332,7 @@ try {
   const notFoundHtml = replaceAssetUrls(
     shell
       .replace("<!--app-html-->", notFoundMarkup)
+      .replace("<!-- hero-background-preload -->", "")
       .replace(
         /<title>.*?<\/title>/s,
         `<title>${escapeHtml(notFoundRoute.title)}</title>`,
@@ -260,7 +343,11 @@ try {
       )
       .replace(
         /<!-- page-meta-start -->[\s\S]*?<!-- page-meta-end -->/,
-        createPageMetadata(notFoundRoute, "/404/", siteUrl?.origin, { indexable: false, services }),
+        createPageMetadata(notFoundRoute, "/404/", siteUrl?.origin, {
+          indexable: false,
+          services,
+          productModules,
+        }),
       ),
   );
   await writeFile(path.join(outputDirectory, "404.html"), notFoundHtml);

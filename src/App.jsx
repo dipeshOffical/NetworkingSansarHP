@@ -170,7 +170,7 @@ const clientOrganizations = [
   },
 ];
 
-const productModules = [
+export const productModules = [
   {
     key: "intake",
     title: "Visitor & Inquiry Intake",
@@ -217,25 +217,31 @@ const productLifecycle = [
   "Analytics & Export",
 ];
 
-const clients = [client1, client2, client3, client4, client5];
+const clients = [
+  { src: client1, width: 123, height: 62, alt: "Client partner 1" },
+  { src: client2, width: 172, height: 62, alt: "Client partner 2" },
+  { src: client3, width: 77, height: 62, alt: "Client partner 3" },
+  { src: client4, width: 147, height: 62, alt: "Client partner 4" },
+  { src: client5, width: 122, height: 62, alt: "Client partner 5" },
+];
 
 export const routes = {
   "/": {
-    title: "Net Working Sansar | Your Digital Success Partner",
+    title: "Net Working Sansar | Custom IT Solutions & Consultancy CMS",
     description:
-      "Net Working Sansar provides tailored web and mobile app development, UI/UX design, IT consulting, AI and cloud solutions for businesses.",
+      "Net Working Sansar builds custom web, mobile, AI and cloud solutions alongside Consultancy Project CMS, our white-label Consultancy Management System.",
     page: "home",
   },
   "/about/": {
     title: "About Net Working Sansar | Digital Solutions in Nepal",
     description:
-      "Meet Net Working Sansar, a technology partner for custom software, mobile apps, web design and practical IT consulting.",
+      "Meet Net Working Sansar, a Nepal-based technology partner for custom software, mobile apps, UI/UX design, AI workflows, and practical IT consulting.",
     page: "about",
   },
   "/products/": {
-    title: "Products | Consultancy Project CMS | Net Working Sansar",
+    title: "Consultancy Project CMS | Products | Net Working Sansar",
     description:
-      "Explore Consultancy Project CMS, our white-label Consultancy Management System built for education, immigration, and advisory teams.",
+      "Explore Consultancy Project CMS, our white-label Consultancy Management System for education, immigration, and advisory teams—intake, visas, exams, and billing.",
     page: "products",
   },
   "/services/": {
@@ -370,17 +376,56 @@ function TiltCard({ as: Tag = "article", className = "", children, ...props }) {
   );
 }
 
-function PageMeta({ metadata }) {
+function PageMeta({ metadata, currentPath, isIndexable }) {
   useEffect(() => {
     document.title = metadata.title;
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) {
-      description = document.createElement("meta");
-      description.name = "description";
-      document.head.append(description);
+
+    const upsertMeta = (selector, attrName, attrValue, content) => {
+      let tag = document.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attrName, attrValue);
+        document.head.append(tag);
+      }
+      tag.setAttribute("content", content);
+    };
+
+    upsertMeta('meta[name="description"]', "name", "description", metadata.description);
+    upsertMeta(
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      isIndexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, nofollow",
+    );
+    upsertMeta('meta[property="og:title"]', "property", "og:title", metadata.title);
+    upsertMeta('meta[property="og:description"]', "property", "og:description", metadata.description);
+    upsertMeta('meta[name="twitter:title"]', "name", "twitter:title", metadata.title);
+    upsertMeta('meta[name="twitter:description"]', "name", "twitter:description", metadata.description);
+
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    let canonicalOrigin = window.location.origin;
+    if (existingCanonical?.href) {
+      try {
+        canonicalOrigin = new URL(existingCanonical.href).origin;
+      } catch {
+        canonicalOrigin = window.location.origin;
+      }
     }
-    description.content = metadata.description;
-  }, [metadata]);
+
+    if (isIndexable) {
+      const canonicalUrl = `${canonicalOrigin}${currentPath}`;
+      let canonical = existingCanonical;
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.setAttribute("rel", "canonical");
+        document.head.append(canonical);
+      }
+      canonical.setAttribute("href", canonicalUrl);
+      upsertMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    } else if (existingCanonical) {
+      existingCanonical.remove();
+    }
+  }, [metadata, currentPath, isIndexable]);
 
   return null;
 }
@@ -391,7 +436,7 @@ function ArrowIcon() {
 
 function ServiceIcon({ kind }) {
   if (kind === "code") {
-    return <img src={codeIcon} alt="" />;
+    return <img src={codeIcon} alt="" width="146" height="146" decoding="async" />;
   }
   const icons = {
     ai: (
@@ -505,7 +550,12 @@ function Header({ currentPath, onNavigate }) {
     <header className="site-header">
       <span className="header-progress" ref={progressRef} aria-hidden="true" />
       <a className="brand" href="/" aria-label="Net Working Sansar home" onClick={closeMenu}>
-        <img src={logo} alt="Net Working Sansar — Your Digital Success Partner" />
+        <img
+          src={logo}
+          width="4161"
+          height="746"
+          alt="Net Working Sansar — Your Digital Success Partner"
+        />
       </a>
       <button
         className="mobile-menu-toggle"
@@ -573,9 +623,15 @@ function Hero() {
   const [sceneReady, setSceneReady] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setSceneReady(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
     }
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setSceneReady(true), { timeout: 300 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setSceneReady(true), 200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   function handlePointerMove(event) {
@@ -1429,11 +1485,13 @@ function Partners() {
               className="partner-tile"
               data-reveal
               style={{ "--reveal-delay": `${index * 65}ms` }}
-              key={client}
+              key={client.src}
             >
               <img
-                src={client}
-                alt={`Partner ${index + 1} logo`}
+                src={client.src}
+                width={client.width}
+                height={client.height}
+                alt={client.alt}
                 loading="lazy"
                 decoding="async"
               />
@@ -1451,7 +1509,9 @@ function Footer() {
       <div className="footer-ribbon">
         <div className="footer-ribbon__inner section-wrap">
           <div className="footer-ribbon__brand">
-            <a href="/" aria-label="Net Working Sansar home"><img src={logo} alt="Net Working Sansar" /></a>
+            <a href="/" aria-label="Net Working Sansar home">
+              <img src={logo} width="4161" height="746" alt="Net Working Sansar" loading="lazy" decoding="async" />
+            </a>
             <p>With a commitment to excellence, we deliver resilient software, AI, and cloud solutions engineered to last.</p>
           </div>
           <div className="footer-ribbon__cta">
@@ -1725,10 +1785,11 @@ export default function App({ path = "/" }) {
 
   return (
     <>
-      <PageMeta metadata={metadata} />
+      <PageMeta metadata={metadata} currentPath={currentPath} isIndexable={Boolean(route)} />
       <RevealAnimations routeKey={currentPath} />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Header currentPath={currentPath} />
-      <main key={currentPath} className="page-shell">
+      <main id="main-content" key={currentPath} className="page-shell">
         <RouteContent route={route ?? { page: "not-found" }} />
       </main>
       <Footer />
