@@ -117,6 +117,7 @@ function createStructuredData(route, routePath, canonicalUrl, siteOrigin, servic
     } else {
       const labelByPage = {
         about: "About Us",
+        products: "Products",
         services: "Services",
         contact: "Contact",
       };

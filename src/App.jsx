@@ -170,6 +170,53 @@ const clientOrganizations = [
   },
 ];
 
+const productModules = [
+  {
+    key: "intake",
+    title: "Visitor & Inquiry Intake",
+    accent: "blue",
+    summary: "Capture walk-ins, IELTS baseline scores, and mentor assignments in one flow.",
+  },
+  {
+    key: "enrollment",
+    title: "Student Enrollment",
+    accent: "indigo",
+    summary: "Convert inquiries into enrolled students linked to class, batch, and billing.",
+  },
+  {
+    key: "visa",
+    title: "Visa Stage Pipelines",
+    accent: "cyan",
+    summary: "Track every milestone from documents and fee payment through biometrics and decision.",
+  },
+  {
+    key: "exams",
+    title: "Exams & Score Analytics",
+    accent: "violet",
+    summary: "Schedule IELTS, PTE, and TOEFL dates and log band scores across all four modules.",
+  },
+  {
+    key: "payments",
+    title: "Payments & Billing",
+    accent: "emerald",
+    summary: "Record full or partial tuition payments via cash or bank with clear pending logs.",
+  },
+  {
+    key: "reports",
+    title: "Reports & Staff Operations",
+    accent: "amber",
+    summary: "Manage team roles, tasks, and attendance, and export filtered Excel reports in one click.",
+  },
+];
+
+const productLifecycle = [
+  "Visitor Intake",
+  "Enrollment",
+  "Exams & Prep",
+  "Visa Stages",
+  "Analytics & Export",
+];
+
 const clients = [client1, client2, client3, client4, client5];
 
 export const routes = {
@@ -184,6 +231,12 @@ export const routes = {
     description:
       "Meet Net Working Sansar, a technology partner for custom software, mobile apps, web design and practical IT consulting.",
     page: "about",
+  },
+  "/products/": {
+    title: "Products | Consultancy Project CMS | Net Working Sansar",
+    description:
+      "Explore Consultancy Project CMS, our white-label Consultancy Management System built for education, immigration, and advisory teams.",
+    page: "products",
   },
   "/services/": {
     title: "IT Services | Net Working Sansar",
@@ -468,6 +521,7 @@ function Header({ currentPath, onNavigate }) {
       <nav className={`main-nav${mobileOpen ? " main-nav--open" : ""}`} aria-label="Main navigation">
         <a href="/" className={currentPath === "/" ? "is-active" : undefined} onClick={closeMenu}>Home</a>
         <a href="/about/" className={currentPath === "/about/" ? "is-active" : undefined} onClick={closeMenu}>About Us</a>
+        <a href="/products/" className={currentPath === "/products/" ? "is-active" : undefined} onClick={closeMenu}>Products</a>
         <div className="nav-dropdown">
           <button
             type="button"
@@ -684,6 +738,302 @@ function Services() {
             </TiltCard>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function CmsPreviewMockup() {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const tabs = [
+    { id: "overview", label: "Dashboard" },
+    { id: "intake", label: "Intake" },
+    { id: "visa", label: "Visa Pipeline" },
+    { id: "payments", label: "Payments" },
+  ];
+
+  const visaStages = [
+    { label: "Documents", state: "done" },
+    { label: "Submitted", state: "done" },
+    { label: "Fee Paid", state: "done" },
+    { label: "Biometrics", state: "active" },
+    { label: "Interview", state: "pending" },
+    { label: "Decision", state: "pending" },
+  ];
+
+  return (
+    <TiltCard as="div" className="cms-window" aria-label="Minimal interactive preview of Consultancy Project CMS software">
+      <div className="cms-window__chrome">
+        <div className="cms-window__dots" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+        <div className="cms-window__url">consultancy-project / cms / {activeTab}</div>
+        <div className="cms-window__status">
+          <i aria-hidden="true" /> Live Workspace
+        </div>
+      </div>
+
+      <div className="cms-window__body">
+        <aside className="cms-window__sidebar" aria-label="Software preview views">
+          <div className="cms-window__brand">
+            <span className="cms-window__brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                <path d="m3 12 9 4.5 9-4.5" />
+                <path d="m3 16.5 9 4.5 9-4.5" />
+              </svg>
+            </span>
+            <div>
+              <strong>Consultancy</strong>
+              <small>CMS</small>
+            </div>
+          </div>
+
+          <div className="cms-window__nav" role="tablist" aria-label="CMS modules">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={`cms-window__nav-item${activeTab === tab.id ? " is-active" : ""}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <div className="cms-window__canvas" role="tabpanel">
+          {activeTab === "overview" && (
+            <>
+              <div className="cms-window__metrics">
+                <div className="cms-metric cms-metric--blue">
+                  <span>Enrolled Students</span>
+                  <strong>Unified</strong>
+                  <small>Class &amp; batch ready</small>
+                </div>
+                <div className="cms-metric cms-metric--cyan">
+                  <span>Visa Applications</span>
+                  <strong>Multi-Stage</strong>
+                  <small>6-step workflow</small>
+                </div>
+                <div className="cms-metric cms-metric--emerald">
+                  <span>Payment Logs</span>
+                  <strong>Real-Time</strong>
+                  <small>Cash &amp; bank transfer</small>
+                </div>
+              </div>
+
+              <div className="cms-stepper-card">
+                <div className="cms-stepper-card__head">
+                  <strong>Visa Application Stage Stepper</strong>
+                  <span>6-step tracked workflow</span>
+                </div>
+                <div className="cms-stepper">
+                  {visaStages.map((stage) => (
+                    <span key={stage.label} className={`cms-stage cms-stage--${stage.state}`}>
+                      <i aria-hidden="true" />
+                      {stage.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {activeTab === "intake" && (
+            <div className="cms-panel-view">
+              <div className="cms-panel-view__head">
+                <strong>Visitor Intake &amp; Enrollment</strong>
+                <span>IELTS / PTE / TOEFL ready</span>
+              </div>
+              <div className="cms-mini-list">
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Walk-In Inquiry</strong>
+                    <small>Baseline score &amp; mentor assigned</small>
+                  </div>
+                  <span className="cms-pill cms-pill--blue">In Review</span>
+                </div>
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Class &amp; Batch Assignment</strong>
+                    <small>Unified student profile created</small>
+                  </div>
+                  <span className="cms-pill cms-pill--emerald">Enrolled</span>
+                </div>
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Exam Schedule</strong>
+                    <small>4-module band scores tracked</small>
+                  </div>
+                  <span className="cms-pill cms-pill--indigo">Scheduled</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "visa" && (
+            <div className="cms-panel-view">
+              <div className="cms-panel-view__head">
+                <strong>Active Visa Milestones</strong>
+                <span>Zero spreadsheet drift</span>
+              </div>
+              <div className="cms-stepper cms-stepper--compact">
+                {visaStages.map((stage) => (
+                  <span key={stage.label} className={`cms-stage cms-stage--${stage.state}`}>
+                    <i aria-hidden="true" />
+                    {stage.label}
+                  </span>
+                ))}
+              </div>
+              <div className="cms-mini-list">
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Document Verification &amp; Fee</strong>
+                    <small>Completed before submission</small>
+                  </div>
+                  <span className="cms-pill cms-pill--emerald">Verified</span>
+                </div>
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Biometrics &amp; Interview</strong>
+                    <small>Date logged with staff alerts</small>
+                  </div>
+                  <span className="cms-pill cms-pill--blue">In Progress</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "payments" && (
+            <div className="cms-panel-view">
+              <div className="cms-panel-view__head">
+                <strong>Billing &amp; One-Click Exports</strong>
+                <span>Excel (.xlsx) ready</span>
+              </div>
+              <div className="cms-mini-list">
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Tuition Installment · Bank Transfer</strong>
+                    <small>Linked to enrolled student ledger</small>
+                  </div>
+                  <span className="cms-pill cms-pill--emerald">Completed</span>
+                </div>
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Exam Registration · Cash</strong>
+                    <small>Balance tracked automatically</small>
+                  </div>
+                  <span className="cms-pill cms-pill--amber">Partial</span>
+                </div>
+                <div className="cms-mini-row">
+                  <div>
+                    <strong>Role-Based Staff &amp; KPI Report</strong>
+                    <small>Filtered export across all modules</small>
+                  </div>
+                  <span className="cms-pill cms-pill--blue">Export .xlsx</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </TiltCard>
+  );
+}
+
+function FeaturedProduct({ showAllModules = false }) {
+  return (
+    <section id="products" className="product-band" data-reveal>
+      <div className="ambient-aura ambient-aura--product" aria-hidden="true">
+        <span className="ambient-aura__orb ambient-aura__orb--one" />
+        <span className="ambient-aura__orb ambient-aura__orb--two" />
+      </div>
+      <div className="product-showcase section-wrap">
+        <div className="product-showcase__grid">
+          <div className="product-showcase__copy" data-reveal="left">
+            <span className="product-launch-badge">
+              <i aria-hidden="true" />
+              Launching Product · White-Label CMS
+            </span>
+
+            <div className="product-lockup">
+              <span className="product-lockup__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                  <path d="m3 12 9 4.5 9-4.5" />
+                  <path d="m3 16.5 9 4.5 9-4.5" />
+                </svg>
+              </span>
+              <span className="product-lockup__name">Consultancy Project</span>
+              <span className="product-lockup__pill">CMS</span>
+            </div>
+
+            <h2>Run your entire consultancy pipeline on one unified platform.</h2>
+            <p className="product-showcase__lead">
+              Built in-house by Net Working Sansar for education, immigration, and advisory teams. Replace scattered
+              spreadsheets with a white-label workspace for visitor intake, student enrollments, exam tracking,
+              multi-stage visa workflows, payments, and one-click Excel reports.
+            </p>
+
+            <div className="product-highlights">
+              <span>Role-based access control</span>
+              <span>Multi-stage visa workflows</span>
+              <span>One-click Excel exports</span>
+            </div>
+
+            <div className="product-lifecycle" aria-label="End-to-end consultancy workflow">
+              {productLifecycle.map((step, index) => (
+                <span key={step} className="product-lifecycle__step">
+                  {step}
+                  {index < productLifecycle.length - 1 && <b aria-hidden="true">→</b>}
+                </span>
+              ))}
+            </div>
+
+            <div className="product-showcase__actions">
+              <a
+                className="button button--accent"
+                href="https://consultancy-project-cms.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Product <span aria-hidden="true">↗</span>
+              </a>
+              <a className="button button--primary" href="/contact/">
+                Request a Demo <ArrowIcon />
+              </a>
+            </div>
+          </div>
+
+          <div className="product-showcase__preview" data-reveal="right">
+            <CmsPreviewMockup />
+            <p className="product-preview-hint">
+              Interactive minimal preview · Click sidebar tabs to explore modules
+            </p>
+          </div>
+        </div>
+
+        {showAllModules && (
+          <div className="product-modules" data-reveal>
+            <div className="product-modules__heading">
+              <p className="section-eyebrow">Platform Modules</p>
+              <h3>Built to run every department inside your consultancy</h3>
+            </div>
+            <div className="product-modules__grid">
+              {productModules.map((mod) => (
+                <article className={`product-module-card product-module-card--${mod.accent}`} key={mod.key}>
+                  <h4>{mod.title}</h4>
+                  <p>{mod.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1123,6 +1473,7 @@ function Footer() {
         <div className="site-footer__column">
           <h2>Links</h2>
           <a href="/about/">About Us</a>
+          <a href="/products/">Products</a>
           <a href="/services/">Services</a>
           <a href="/contact/">Contact Us</a>
         </div>
@@ -1174,11 +1525,30 @@ function HomePage() {
     <>
       <Hero />
       <Services />
+      <FeaturedProduct />
       <FeatureSections />
       <ClientValues />
       <ClientFeedback />
       <Contact />
       <Partners />
+    </>
+  );
+}
+
+function ProductsPage() {
+  return (
+    <>
+      <PageIntro
+        label="Products"
+        title="Software products engineered by Net Working Sansar"
+        description="Purpose-built platforms designed to streamline real business operations—starting with our flagship white-label Consultancy Management System."
+      />
+      <FeaturedProduct showAllModules />
+      <section className="section-wrap services-cta">
+        <h2>Want Consultancy Project CMS tailored for your brand?</h2>
+        <p>Get a white-label deployment configured for your roles, branches, and workflows.</p>
+        <a className="button button--primary" href="/contact/">Talk to our product team</a>
+      </section>
     </>
   );
 }
@@ -1286,6 +1656,8 @@ function RouteContent({ route }) {
       return <HomePage />;
     case "about":
       return <AboutPage />;
+    case "products":
+      return <ProductsPage />;
     case "services":
       return <ServicesPage />;
     case "service":
