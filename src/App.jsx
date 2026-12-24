@@ -21,11 +21,43 @@ export const services = [
     description:
       "Custom websites, applications and software built around your business goals, with thoughtful experiences across devices.",
     intro:
-      "Build a digital product that works as beautifully behind the scenes as it does for the people who use it. Net Working Sansar helps businesses plan and develop web experiences and software tailored to their needs.",
+      "Build a digital product that works as beautifully behind the scenes as it does for the people who use it. Net Working Sansar plans, architects, and develops high-performance web applications, portals, and custom software tailored to your workflows.",
+    overview:
+      "Whether you are launching a customer-facing platform, modernizing legacy spreadsheets into a fast web app, or integrating payment and CRM APIs, our engineers focus on clean architecture, search-friendly performance, and maintainability from day one.",
     points: [
-      "Responsive website and application development",
-      "Custom software and business workflow solutions",
-      "API integration and ongoing product improvements",
+      "Responsive corporate websites, SaaS dashboards, and customer portals",
+      "Custom internal software, role-based workflows, and database architecture",
+      "Third-party API integrations, payment gateways, and automated reporting",
+      "Technical SEO architecture, Core Web Vitals optimization, and ongoing support",
+    ],
+    stack: ["React & Vite", "Node.js", "TypeScript", "PostgreSQL", "REST & GraphQL", "Cloudflare Workers"],
+    useCases: [
+      {
+        title: "Custom Business Portals",
+        text: "Replace fragmented spreadsheets with role-based web applications built around your exact daily operations.",
+      },
+      {
+        title: "High-Speed Marketing Sites",
+        text: "Launch SEO-ready, static-prerendered websites engineered for fast mobile load times and clear conversion funnels.",
+      },
+      {
+        title: "API & System Integration",
+        text: "Connect billing, notifications, analytics, and third-party tools into a single dependable backend.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does a custom website or web application take to build?",
+        a: "Focused business websites typically launch in 2–4 weeks, while custom full-stack web applications and portals take 4–10 weeks depending on modules, roles, and third-party integrations.",
+      },
+      {
+        q: "Will our website be SEO-friendly and fast on mobile devices?",
+        a: "Yes. Every web project is built with semantic HTML, fast asset loading, clean URL structure, structured data, and responsive layouts tested across mobile and desktop screens.",
+      },
+      {
+        q: "Do you provide ongoing maintenance and feature updates after launch?",
+        a: "Yes. We stay available as a long-term technology partner for security updates, performance monitoring, and new feature iterations as your business grows.",
+      },
     ],
   },
   {
@@ -36,11 +68,43 @@ export const services = [
     description:
       "Practical AI and digital solutions that help teams make better use of their information and simplify everyday work.",
     intro:
-      "Explore practical ways to bring AI into your digital products and business workflows. We focus on solutions that support real needs and fit into the way your team works.",
+      "Explore practical ways to bring AI into your digital products and business workflows. We focus on dependable AI solutions that solve real operational bottlenecks rather than adding hype.",
+    overview:
+      "From intelligent document processing and customer inquiry assistants to automated reporting and internal knowledge search, Net Working Sansar integrates modern AI models cleanly into your existing web apps and data pipelines.",
     points: [
-      "AI features designed around specific business needs",
-      "Data-informed digital experiences and workflows",
-      "Integration of AI capabilities into web applications",
+      "Custom AI assistants trained on your documentation, FAQs, and workflows",
+      "Automated document extraction, summarization, and lead qualification",
+      "Data-informed dashboards and intelligent search across business records",
+      "Secure API integration with clear human-in-the-loop safeguards",
+    ],
+    stack: ["LLM APIs", "RAG & Vector Search", "Python & Node.js", "Workflow Automation", "Structured Extraction", "Webhooks"],
+    useCases: [
+      {
+        title: "Smart Inquiry Triage",
+        text: "Automatically categorize incoming customer inquiries, extract key requirements, and draft fast responses for your staff.",
+      },
+      {
+        title: "Internal Knowledge Search",
+        text: "Let teams query policies, handbooks, or client histories in plain language instead of digging through folders.",
+      },
+      {
+        title: "Document & Report Automation",
+        text: "Turn unstructured forms, PDFs, and operational notes into clean structured records and management summaries.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you add AI features to our existing website or internal software?",
+        a: "Yes. We build modular AI endpoints and interfaces that integrate directly into existing web portals, CRMs, or custom dashboards without forcing a full rewrite.",
+      },
+      {
+        q: "How do you keep business data private when using AI tools?",
+        a: "We apply strict role-based access controls, minimize sensitive payload exposure, and design architectures around API providers with clear data-privacy boundaries.",
+      },
+      {
+        q: "What kind of businesses benefit most from applied AI workflows?",
+        a: "Service teams, consultancies, agencies, and growing operations that handle repetitive inquiries, document checks, or multi-step reporting see the fastest return.",
+      },
     ],
   },
   {
@@ -51,11 +115,43 @@ export const services = [
     description:
       "Cloud and DevOps support to help your applications deploy reliably and grow with your business.",
     intro:
-      "A dependable cloud foundation can make it easier to release and operate digital products. Net Working Sansar helps teams improve their cloud setup and development workflows as their needs evolve.",
+      "A dependable cloud foundation makes it faster and safer to ship digital products. Net Working Sansar helps teams architect cloud infrastructure, automate deployments, and keep production systems fast and resilient.",
+    overview:
+      "We eliminate fragile manual server uploads by setting up Git-driven CI/CD pipelines, edge caching, SSL security, backups, and observability so your team can ship updates confidently with zero downtime.",
     points: [
-      "Cloud environment planning and configuration",
-      "Deployment automation and CI/CD workflows",
-      "Application operations, reliability and scaling support",
+      "Cloud hosting architecture across Cloudflare, AWS, and modern edge platforms",
+      "Automated CI/CD build, test, and zero-downtime deployment pipelines",
+      "HTTPS security hardening, DNS management, caching, and CDN tuning",
+      "Uptime monitoring, backup strategy, and cost-aware scaling support",
+    ],
+    stack: ["Cloudflare Workers & Pages", "GitHub Actions", "Docker", "AWS", "Linux & Nginx", "Automated Backups"],
+    useCases: [
+      {
+        title: "Auto-Deployment Pipelines",
+        text: "Move from manual FTP/SSH deploys to clean push-to-deploy pipelines with build verification and rollback safety.",
+      },
+      {
+        title: "Global Edge Performance",
+        text: "Serve static assets, APIs, and web apps from global edge networks with automatic HTTPS and smart caching headers.",
+      },
+      {
+        title: "Reliability & Cost Audits",
+        text: "Right-size existing servers, lock down permissions, and implement automated database backups before issues happen.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which cloud platforms do you work with?",
+        a: "We commonly deploy on Cloudflare (Workers, Pages, R2, DNS), AWS, DigitalOcean, and managed Postgres/container platforms depending on your budget and traffic profile.",
+      },
+      {
+        q: "Can you migrate our existing website or app without downtime?",
+        a: "Yes. We stage and validate the new environment first, synchronize data carefully, and cut over DNS cleanly to keep disruption near zero.",
+      },
+      {
+        q: "Do you set up SSL, custom domains, and automated deployments?",
+        a: "Yes. Full domain DNS setup, strict HTTPS enforcement, caching headers, and Git-based auto-deployments are standard in our DevOps engagements.",
+      },
     ],
   },
   {
@@ -66,11 +162,43 @@ export const services = [
     description:
       "Mobile app design and development to make your digital services useful and easy to access on the go.",
     intro:
-      "Extend your digital product to mobile with an experience designed for the way people use phones and tablets. We help shape mobile app ideas into clear, practical experiences for your customers and team.",
+      "Extend your digital product to phones and tablets with fast, intuitive mobile experiences. We help shape mobile app concepts into dependable iOS and Android applications connected smoothly to your backend.",
+    overview:
+      "From student and customer companion apps to field-team operational tools, we focus on smooth navigation, offline-resilient flows, push notifications, and unified APIs shared with your web platform.",
     points: [
-      "Mobile-first product planning and interface design",
-      "App development for common mobile platforms",
-      "Integration with websites, services and business tools",
+      "Cross-platform iOS and Android mobile application development",
+      "Mobile-first UX architecture, gestures, and responsive layouts",
+      "Real-time sync with web dashboards, REST APIs, and push notifications",
+      "App Store and Google Play preparation, release support, and updates",
+    ],
+    stack: ["React Native", "Flutter", "Progressive Web Apps", "REST APIs", "Push Notifications", "App Store & Play Store"],
+    useCases: [
+      {
+        title: "Customer & Student Companion Apps",
+        text: "Give clients instant mobile access to application milestones, notifications, schedules, and support.",
+      },
+      {
+        title: "Field & Staff Operations",
+        text: "Enable teams to log attendance, inquiries, checklists, and updates directly from their phones.",
+      },
+      {
+        title: "Web-to-Mobile Expansion",
+        text: "Connect a dedicated mobile app to your existing web portal and database with shared authentication.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you build apps for both Android and iOS?",
+        a: "Yes. We use modern cross-platform architectures so you can reach both Android and iOS users cleanly from a unified codebase without doubling maintenance cost.",
+      },
+      {
+        q: "Can our mobile app share the same data as our web dashboard?",
+        a: "Absolutely. We design shared backend APIs so updates made on the web dashboard appear immediately in the mobile app and vice versa.",
+      },
+      {
+        q: "Do you help with Play Store and App Store publishing?",
+        a: "Yes. We guide your team through store assets, privacy compliance, review checklists, and production release rollouts.",
+      },
     ],
   },
   {
@@ -81,11 +209,43 @@ export const services = [
     description:
       "User-focused web and mobile app design that makes digital products clearer, easier to use and consistent.",
     intro:
-      "Thoughtful design helps people understand and use your digital product. We work on the structure and interface of web and mobile experiences, keeping your users and business goals in view.",
+      "Thoughtful design helps people trust and navigate your product effortlessly. We craft visual systems, wireframes, and interactive interfaces that balance brand distinction with everyday usability.",
+    overview:
+      "Good UI/UX is not just decoration—it reduces user confusion, accelerates onboarding, and turns visitors into inquiries. Our designers collaborate directly with engineers so every component translates faithfully into production code.",
     points: [
-      "User flows and information structure",
-      "Web and mobile interface design",
-      "Consistent visual systems for digital products",
+      "Information architecture, user journeys, and clickable prototypes",
+      "Distinctive web, SaaS dashboard, and mobile interface design",
+      "Reusable design systems with accessible contrast and typography",
+      "UX audits and visual revamps for existing websites and apps",
+    ],
+    stack: ["Figma", "Design Systems", "Interactive Prototypes", "WCAG Accessibility", "Responsive Grids", "Motion Design"],
+    useCases: [
+      {
+        title: "Website Visual Revamps",
+        text: "Transform dated or generic websites into confident, distinctive brand experiences that earn client trust.",
+      },
+      {
+        title: "SaaS & Dashboard UX",
+        text: "Organize complex workflows—like pipelines, billing, and analytics—into calm, intuitive daily workspaces.",
+      },
+      {
+        title: "Design-to-Code Systems",
+        text: "Establish consistent tokens, components, and spacing rules that keep future screens cohesive as your product scales.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you redesign our existing website without losing our brand identity?",
+        a: "Yes. We build around your core brand logo and colors while upgrading typography, visual hierarchy, depth, and responsiveness so it feels unmistakably yours.",
+      },
+      {
+        q: "Do you deliver interactive prototypes before coding begins?",
+        a: "Yes. We review key screens, user flows, and layouts with your team early so decisions are validated before full engineering starts.",
+      },
+      {
+        q: "Do you design for both marketing sites and complex web apps?",
+        a: "Yes—we design high-converting landing pages as well as multi-role SaaS dashboards, forms, and mobile interfaces.",
+      },
     ],
   },
   {
@@ -96,11 +256,43 @@ export const services = [
     description:
       "Technology planning and IT consulting to help you choose practical next steps for your business.",
     intro:
-      "Choosing the right technology can be challenging. Net Working Sansar provides IT consulting to help clarify your requirements, evaluate options and plan digital work around your business priorities.",
+      "Choosing the right software, architecture, or digital roadmap can save months of wasted effort. Net Working Sansar provides practical IT consulting aligned with your budget, team capacity, and long-term goals.",
+    overview:
+      "Whether you are deciding between building custom software vs. adopting an existing platform, planning a cloud migration, or auditing an underperforming website, we give honest, actionable recommendations in plain language.",
     points: [
-      "Technology needs and requirements discovery",
-      "Digital project planning and solution guidance",
-      "Practical recommendations aligned with business goals",
+      "Business workflow discovery and software requirements specification",
+      "Build-vs-buy evaluation, architecture reviews, and vendor guidance",
+      "Digital transformation roadmaps with clear phased milestones",
+      "Website SEO, speed, and technical health audits",
+    ],
+    stack: ["System Architecture", "Technical Discovery", "SEO & Performance Audits", "Security Reviews", "Roadmapping", "Vendor Selection"],
+    useCases: [
+      {
+        title: "Pre-Build Scope & Blueprint",
+        text: "Clarify features, timelines, and architecture before investing in custom software development.",
+      },
+      {
+        title: "Digital Workflow Modernization",
+        text: "Map manual bottlenecks across intake, tracking, and reporting to choose the simplest high-impact tools.",
+      },
+      {
+        title: "Technical & SEO Health Audits",
+        text: "Identify why a website is slow or failing to rank, and receive a prioritized checklist of concrete fixes.",
+      },
+    ],
+    faqs: [
+      {
+        q: "We are not sure what technology stack or software we need—can we start with consulting?",
+        a: "Yes. Many clients start with a focused discovery conversation to clarify requirements, compare options, and map a phased plan before committing to full development.",
+      },
+      {
+        q: "Do you work with businesses across Nepal as well as international clients?",
+        a: "Yes. Based in Gaindakot, Nawalparasi, we support organizations across Nepal—including Chitwan and Kathmandu—alongside remote clients worldwide.",
+      },
+      {
+        q: "Can you audit an existing website or software project built by another vendor?",
+        a: "Yes. We review performance, SEO, security posture, hosting setup, and code maintainability and outline clear next steps.",
+      },
     ],
   },
 ];
@@ -213,6 +405,89 @@ const productLifecycle = [
   "Exams & Prep",
   "Visa Stages",
   "Analytics & Export",
+];
+
+export const productFaqs = [
+  {
+    q: "Who is Consultancy Project CMS built for?",
+    a: "It is purpose-built for education consultancies, immigration and visa advisory firms, and test-prep centers (IELTS, PTE, TOEFL) that want to replace scattered spreadsheets with one unified system.",
+  },
+  {
+    q: "Can Consultancy Project CMS be white-labeled with our agency's branding?",
+    a: "Yes. Every deployment can be configured with your consultancy's own brand identity, custom domain, user roles (admins, managers, receptionists, counselors), and branch workflows.",
+  },
+  {
+    q: "Does it support visa stage tracking, payments, and Excel exports?",
+    a: "Yes. Teams track applicants across a 6-step visa workflow (Documents, Submitted, Fee Paid, Biometrics, Interview, Decision), record cash or bank tuition payments, and export filtered Excel (.xlsx) reports in one click.",
+  },
+];
+
+export const servicesPageFaqs = [
+  {
+    q: "How do we get started on a project with Net Working Sansar?",
+    a: "Share your goals through our Contact page or reach out by phone/email. We start with a short discovery session to understand your workflow, then provide a clear scope, timeline, and recommended approach.",
+  },
+  {
+    q: "Do you build custom software as well as business websites?",
+    a: "Yes. Alongside responsive, SEO-ready websites, we engineer custom full-stack web applications, mobile apps, AI workflows, cloud setups, and white-label SaaS platforms like Consultancy Project CMS.",
+  },
+  {
+    q: "Where is Net Working Sansar located, and who do you work with?",
+    a: "Our office is in Gaindakot-2, Nawalparasi, Nepal (near Namuna Boarding School), and we partner with businesses across Chitwan, Kathmandu, all of Nepal, and internationally.",
+  },
+];
+
+const deliveryProcess = [
+  {
+    phase: "Discovery & Scope",
+    text: "We align on your business goals, user journeys, technical constraints, and measurable outcomes before writing code.",
+  },
+  {
+    phase: "Architecture & UI/UX",
+    text: "We design clear interfaces, data models, and SEO-friendly site structures so every screen has a clear purpose.",
+  },
+  {
+    phase: "Iterative Engineering",
+    text: "Clean, modular development with regular previews so you can see real progress and give feedback early.",
+  },
+  {
+    phase: "Launch & Ongoing Care",
+    text: "Automated cloud deployment, speed and search checks, and continued support as your product evolves.",
+  },
+];
+
+const aboutPrinciples = [
+  {
+    title: "Built to Last, Not Just Launch",
+    text: "We focus on clean architecture, maintainable codebases, and fast edge hosting so your digital foundation stays dependable years after launch.",
+  },
+  {
+    title: "Product & Service Craft Combined",
+    text: "Building our own flagship product—Consultancy Project CMS—keeps our engineering grounded in real daily user needs, not theory.",
+  },
+  {
+    title: "Clear Communication Throughout",
+    text: "You speak directly with the people designing and building your product, with straightforward timelines and zero technical jargon.",
+  },
+  {
+    title: "Local Roots, Modern Standards",
+    text: "Headquartered in Gaindakot, Nawalparasi, Nepal, we bring modern engineering, SEO, and cloud standards to ambitious local and global businesses.",
+  },
+];
+
+const productAudiences = [
+  {
+    title: "Education Consultancies",
+    text: "Manage walk-in inquiries, IELTS/PTE/TOEFL prep batches, counselor assignments, and university application milestones in one workspace.",
+  },
+  {
+    title: "Immigration & Visa Agencies",
+    text: "Track every client through documents, fee logs, biometrics, interviews, and final decisions without losing files across spreadsheets.",
+  },
+  {
+    title: "Multi-Branch Advisory Teams",
+    text: "Assign granular permissions for admins, managers, receptionists, and consultants with instant Excel exports for leadership reporting.",
+  },
 ];
 
 export const routes = {
@@ -1050,9 +1325,15 @@ function FeaturedProduct({ showAllModules = false }) {
               >
                 Visit Live Product <span aria-hidden="true">↗</span>
               </a>
-              <a className="button button--primary" href="/contact/">
-                Request a Demo <ArrowIcon />
-              </a>
+              {showAllModules ? (
+                <a className="button button--primary" href="/contact/">
+                  Request a Demo <ArrowIcon />
+                </a>
+              ) : (
+                <a className="button button--primary" href="/products/">
+                  Explore Product Details <ArrowIcon />
+                </a>
+              )}
             </div>
           </div>
 
@@ -1560,6 +1841,25 @@ function HomePage() {
   );
 }
 
+function FaqSection({ eyebrow = "Common Questions", title = "Frequently Asked Questions", items }) {
+  return (
+    <section className="faq-section section-wrap" data-reveal>
+      <div className="faq-section__heading">
+        <p className="section-eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+      </div>
+      <div className="faq-list">
+        {items.map((item, index) => (
+          <details className="faq-item" open={index === 0} key={item.q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ProductsPage() {
   return (
     <>
@@ -1569,10 +1869,30 @@ function ProductsPage() {
         description="Purpose-built platforms designed to streamline real business operations—starting with our flagship white-label Consultancy Management System."
       />
       <FeaturedProduct showAllModules />
+      <section className="subpage-band section-wrap" data-reveal>
+        <div className="section-title">
+          <p className="section-eyebrow">Who It Serves</p>
+          <h2>Designed for modern consultancy teams</h2>
+          <p>Structured workflows that adapt smoothly from single-branch offices to growing multi-team operations.</p>
+        </div>
+        <div className="subpage-cards-3">
+          {productAudiences.map((item) => (
+            <article className="subpage-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <FaqSection
+        eyebrow="Product Questions"
+        title="Consultancy Project CMS FAQs"
+        items={productFaqs}
+      />
       <section className="section-wrap services-cta">
         <h2>Want Consultancy Project CMS tailored for your brand?</h2>
         <p>Get a white-label deployment configured for your roles, branches, and workflows.</p>
-        <a className="button button--primary" href="/contact/">Talk to our product team</a>
+        <a className="button button--primary" href="/contact/">Talk to our product team <ArrowIcon /></a>
       </section>
     </>
   );
@@ -1584,15 +1904,58 @@ function AboutPage() {
       <PageIntro
         label="About Us"
         title="Technology shaped around your business"
-        description="Net Working Sansar helps businesses move forward with thoughtfully designed software and digital solutions."
+        description="Net Working Sansar is a Nepal-based software engineering and IT partner building custom web applications, applied AI workflows, cloud platforms, and white-label software products."
       />
-      <FeatureSections />
-      <section className="section-wrap about-services">
-        <div className="section-title">
-          <h2>A technology partner for your next step</h2>
-          <p>From a new digital product to better business workflows, explore how we can help.</p>
+      <section className="subpage-story section-wrap" data-reveal>
+        <div className="subpage-story__grid">
+          <div>
+            <p className="section-eyebrow">Who We Are</p>
+            <h2>A focused engineering team rooted in Nepal, building for the long run</h2>
+            <p>
+              Based in Gaindakot, Nawalparasi, Net Working Sansar partners with consultancies, growing enterprises, and
+              service businesses across Nepal and abroad to turn complex operational workflows into fast, dependable
+              digital products.
+            </p>
+            <p>
+              Alongside custom client engineering across full-stack web, mobile, UI/UX, AI, and cloud DevOps, we build
+              our own specialized software—starting with{" "}
+              <a className="inline-link" href="/products/">Consultancy Project CMS</a>, a white-label management
+              workspace designed for education and immigration teams.
+            </p>
+            <div className="subpage-story__actions">
+              <a className="button button--accent" href="/contact/">Start a Conversation <ArrowIcon /></a>
+              <a className="button button--primary" href="/products/">Explore Our Product <ArrowIcon /></a>
+            </div>
+          </div>
+          <div className="subpage-principles">
+            {aboutPrinciples.map((item) => (
+              <article className="subpage-principle" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
-        <Services />
+      </section>
+      <section className="section-wrap related-services" data-reveal>
+        <p className="section-eyebrow">Capabilities</p>
+        <h2>Core services we deliver</h2>
+        <div className="related-services__links">
+          {services.map((item) => (
+            <a href={item.href} key={item.href}>
+              <span>
+                <strong>{item.title}</strong>
+                <small>{item.tag}</small>
+              </span>
+              <ArrowIcon />
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className="section-wrap services-cta" data-reveal>
+        <h2>Looking for a dependable long-term tech partner?</h2>
+        <p>Tell us what your team is building and let’s map out a clear, practical path forward.</p>
+        <a className="button button--primary" href="/contact/">Talk to our team <ArrowIcon /></a>
       </section>
     </>
   );
@@ -1607,10 +1970,34 @@ function ServicesPage() {
         description="Explore full-stack development, mobile apps, UI/UX design, IT consulting, AI and cloud services tailored to your business."
       />
       <Services />
+      <section className="subpage-band section-wrap" data-reveal>
+        <div className="section-title">
+          <p className="section-eyebrow">How We Deliver</p>
+          <h2>A clear, structured process from idea to production</h2>
+          <p>Every engagement follows transparent milestones so your team stays informed at every step.</p>
+        </div>
+        <div className="subpage-cards-4">
+          {deliveryProcess.map((step, index) => (
+            <article className="subpage-card" key={step.phase}>
+              <span className="subpage-card__step">Step {index + 1}</span>
+              <h3>{step.phase}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <FaqSection
+        eyebrow="Working With Us"
+        title="IT Services FAQs"
+        items={servicesPageFaqs}
+      />
       <section className="section-wrap services-cta">
-        <h2>Have a project in mind?</h2>
-        <p>Tell us what you’re working on and let’s explore the right solution for your business.</p>
-        <a className="button button--primary" href="/contact/">Talk to our team</a>
+        <h2>Have a project in mind—or looking for our ready-to-launch CMS?</h2>
+        <p>
+          Discuss a custom build with our engineers or explore{" "}
+          <a className="inline-link inline-link--light" href="/products/">Consultancy Project CMS</a>.
+        </p>
+        <a className="button button--primary" href="/contact/">Talk to our team <ArrowIcon /></a>
       </section>
     </>
   );
@@ -1626,23 +2013,57 @@ function ServiceDetailPage({ service }) {
         parentBreadcrumbs={[{ label: "Services", href: "/services/" }]}
       />
       <article className="service-detail section-wrap">
-        <div className="service-detail__icon" data-reveal="left"><ServiceIcon kind={service.icon} /></div>
+        <div className="service-detail__aside" data-reveal="left">
+          <div className="service-detail__icon"><ServiceIcon kind={service.icon} /></div>
+          <div className="service-detail__stack">
+            <h3>Core Technologies &amp; Focus</h3>
+            <div className="stack-chips">
+              {service.stack.map((tech) => <span key={tech}>{tech}</span>)}
+            </div>
+          </div>
+        </div>
         <div className="service-detail__content" data-reveal="right">
-          <p className="page-intro__label">Net Working Sansar Services</p>
-          <h2>{service.title} for your business</h2>
+          <p className="section-eyebrow">{service.tag} · Net Working Sansar</p>
+          <h2>{service.title} built for real business outcomes</h2>
           <p>{service.intro}</p>
-          <h3>How we can help</h3>
+          <p>{service.overview}</p>
+          <h3>Key Deliverables</h3>
           <ul>
             {service.points.map((point) => <li key={point}>{point}</li>)}
           </ul>
-          <a className="button button--primary" href="/contact/">Discuss your project</a>
+          <a className="button button--accent" href="/contact/">Discuss your project <ArrowIcon /></a>
         </div>
       </article>
+      <section className="subpage-band section-wrap" data-reveal>
+        <div className="section-title">
+          <p className="section-eyebrow">Where It Helps Most</p>
+          <h2>Practical {service.title.toLowerCase()} use cases</h2>
+        </div>
+        <div className="subpage-cards-3">
+          {service.useCases.map((item) => (
+            <article className="subpage-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <FaqSection
+        eyebrow={`${service.title} FAQs`}
+        title={`Common questions about ${service.title}`}
+        items={service.faqs}
+      />
       <section className="section-wrap related-services">
         <h2>Explore our other services</h2>
         <div className="related-services__links">
           {services.filter((item) => item.href !== service.href).map((item) => (
-            <a href={item.href} key={item.href}>{item.title} <ArrowIcon /></a>
+            <a href={item.href} key={item.href}>
+              <span>
+                <strong>{item.title}</strong>
+                <small>{item.tag}</small>
+              </span>
+              <ArrowIcon />
+            </a>
           ))}
         </div>
       </section>
@@ -1656,8 +2077,43 @@ function ContactPage() {
       <PageIntro
         label="Contact"
         title="Let’s talk about your project"
-        description="Get in touch with Net Working Sansar to discuss your goals and find a solution that fits."
+        description="Get in touch with Net Working Sansar in Gaindakot, Nawalparasi to discuss custom web, mobile, AI, cloud, or Consultancy Project CMS deployments."
       />
+      <section className="contact-channels section-wrap" data-reveal>
+        <article className="subpage-card">
+          <p className="section-eyebrow">Phone</p>
+          <h3>Call Our Team Directly</h3>
+          <p>
+            <a className="inline-link" href="tel:+9779845150490">+977 984 515 0490</a>
+            <br />
+            <a className="inline-link" href="tel:+9779849102823">+977 984 910 2823</a>
+          </p>
+        </article>
+        <article className="subpage-card">
+          <p className="section-eyebrow">Email</p>
+          <h3>Send Project Requirements</h3>
+          <p>
+            <a className="inline-link" href="mailto:sansarnetworking@gmail.com">sansarnetworking@gmail.com</a>
+            <br />
+            We respond with practical next steps and scheduling options.
+          </p>
+        </article>
+        <article className="subpage-card">
+          <p className="section-eyebrow">Office &amp; Social</p>
+          <h3>Gaindakot-2, Nawalparasi, Nepal</h3>
+          <p>
+            Near Namuna Boarding School · Serving Nepal &amp; international clients.{" "}
+            <a
+              className="inline-link"
+              href={FACEBOOK_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow on Facebook ↗
+            </a>
+          </p>
+        </article>
+      </section>
       <Contact />
     </>
   );

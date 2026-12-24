@@ -70,6 +70,7 @@ function createStructuredData(
   siteOrigin,
   services,
   productModules = [],
+  { productFaqs = [], servicesPageFaqs = [] } = {},
 ) {
   if (!canonicalUrl || !siteOrigin) return null;
 
@@ -78,13 +79,23 @@ function createStructuredData(
   const softwareId = `${siteOrigin}/products/#consultancy-project-cms`;
   const logoPath = getBuiltAssetPath("assets/network-sansar-logo.png");
   const organization = {
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": organizationId,
     name: "Net Working Sansar",
     alternateName: "Network Sansar",
     url: siteOrigin,
     email: "sansarnetworking@gmail.com",
     telephone: ["+9779845150490", "+9779849102823"],
+    areaServed: ["NP", "Global"],
+    knowsAbout: [
+      "Full-Stack Web Development",
+      "AI Based Digital Solutions",
+      "Cloud Computing and DevOps",
+      "Mobile App Development",
+      "UI/UX Design",
+      "IT Consulting",
+      "Consultancy Management System (CMS)",
+    ],
     sameAs: ["https://www.facebook.com/people/Network-Sansar/61579695418458/"],
     ...(logoPath
       ? {
@@ -182,7 +193,31 @@ function createStructuredData(
       description: service.description,
       url: canonicalUrl,
       provider: { "@id": organizationId },
-      areaServed: "NP",
+      areaServed: ["NP", "Global"],
+    });
+  }
+
+  let faqs = null;
+  if (route.page === "products" && productFaqs.length) {
+    faqs = productFaqs;
+  } else if (route.page === "services" && servicesPageFaqs.length) {
+    faqs = servicesPageFaqs;
+  } else if (service?.faqs?.length) {
+    faqs = service.faqs;
+  }
+
+  if (faqs) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
     });
   }
 
@@ -224,7 +259,7 @@ function createPageMetadata(
   route,
   routePath,
   siteOrigin,
-  { indexable = true, services = [], productModules = [] } = {},
+  { indexable = true, services = [], productModules = [], productFaqs = [], servicesPageFaqs = [] } = {},
 ) {
   const url = siteOrigin ? `${siteOrigin}${routePath}` : null;
   const tags = [
@@ -258,7 +293,10 @@ function createPageMetadata(
   }
 
   const structuredData = indexable
-    ? createStructuredData(route, routePath, url, siteOrigin, services, productModules)
+    ? createStructuredData(route, routePath, url, siteOrigin, services, productModules, {
+        productFaqs,
+        servicesPageFaqs,
+      })
     : null;
   if (structuredData) {
     const serializedData = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
@@ -274,6 +312,8 @@ try {
     routes,
     services,
     productModules,
+    productFaqs,
+    servicesPageFaqs,
   } = await server.ssrLoadModule("/src/App.jsx");
 
   for (const [routePath, route] of Object.entries(routes)) {
@@ -290,7 +330,12 @@ try {
       )
       .replace(
         /<!-- page-meta-start -->[\s\S]*?<!-- page-meta-end -->/,
-        createPageMetadata(route, routePath, siteUrl?.origin, { services, productModules }),
+        createPageMetadata(route, routePath, siteUrl?.origin, {
+          services,
+          productModules,
+          productFaqs,
+          servicesPageFaqs,
+        }),
       );
 
     html = replaceAssetUrls(html);
