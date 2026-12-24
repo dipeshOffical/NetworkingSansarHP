@@ -85,7 +85,17 @@ function createStructuredData(
     url: siteOrigin,
     email: "sansarnetworking@gmail.com",
     telephone: ["+9779845150490", "+9779849102823"],
-    ...(logoPath ? { logo: `${siteOrigin}${logoPath}` } : {}),
+    sameAs: ["https://www.facebook.com/people/Network-Sansar/61579695418458/"],
+    ...(logoPath
+      ? {
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteOrigin}${logoPath}`,
+            width: 4161,
+            height: 746,
+          },
+        }
+      : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: "Gaindakot-2, near Namuna Boarding School",

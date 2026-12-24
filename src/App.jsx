@@ -5,11 +5,9 @@ import heroRobot from "../assets/hero-robot.webp";
 import heroRobot480 from "../assets/hero-robot-480.webp";
 import heroRobot800 from "../assets/hero-robot-800.webp";
 import codeIcon from "../assets/service-code-icon.png";
-import client1 from "../Logo Client 1.png";
-import client2 from "../Logo Client 2.png";
-import client3 from "../Logo Client 3.png";
-import client4 from "../Logo Client 4.png";
-import client5 from "../Logo Client 5.png";
+
+const FACEBOOK_PAGE_URL =
+  "https://www.facebook.com/people/Network-Sansar/61579695418458/";
 
 const InnovationScene = lazy(() => import("./InnovationScene.jsx"));
 const HeroScene = lazy(() => import("./HeroScene.jsx"));
@@ -215,14 +213,6 @@ const productLifecycle = [
   "Exams & Prep",
   "Visa Stages",
   "Analytics & Export",
-];
-
-const clients = [
-  { src: client1, width: 123, height: 62, alt: "Client partner 1" },
-  { src: client2, width: 172, height: 62, alt: "Client partner 2" },
-  { src: client3, width: 77, height: 62, alt: "Client partner 3" },
-  { src: client4, width: 147, height: 62, alt: "Client partner 4" },
-  { src: client5, width: 122, height: 62, alt: "Client partner 5" },
 ];
 
 export const routes = {
@@ -1470,39 +1460,6 @@ function Contact() {
   );
 }
 
-function Partners() {
-  return (
-    <section className="partners-band">
-      <div className="partners section-wrap">
-        <div className="section-title section-title--center">
-          <p className="section-eyebrow">Trusted Collaborations</p>
-          <h2>Partner With</h2>
-          <p>Businesses and institutions that have trusted us with their digital presence.</p>
-        </div>
-        <div className="partners__logos">
-          {clients.map((client, index) => (
-            <div
-              className="partner-tile"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 65}ms` }}
-              key={client.src}
-            >
-              <img
-                src={client.src}
-                width={client.width}
-                height={client.height}
-                alt={client.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Footer() {
   return (
     <footer className="site-footer-wrap" data-reveal>
@@ -1523,11 +1480,20 @@ function Footer() {
       <div className="site-footer">
         <div className="site-footer__about">
           <h2>Connect</h2>
-          <p>Follow our work or reach out directly to discuss custom web, mobile, AI, or cloud projects.</p>
+          <p>Follow our updates on Facebook or reach out directly to discuss custom web, mobile, AI, or cloud projects.</p>
           <div className="social-links social-links--footer" aria-label="Social media">
-            <a href="/contact/" aria-label="Facebook">f</a>
-            <a href="/contact/" aria-label="Instagram">◎</a>
-            <a href="/contact/" aria-label="LinkedIn">in</a>
+            <a
+              className="social-facebook-link"
+              href={FACEBOOK_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Net Working Sansar on Facebook"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3Z" />
+              </svg>
+              <span>Follow on Facebook</span>
+            </a>
           </div>
         </div>
         <div className="site-footer__column">
@@ -1552,7 +1518,7 @@ function Footer() {
             <button type="submit" aria-label="Subscribe"><ArrowIcon /></button>
           </form>
         </div>
-        <p className="site-footer__copyright">2024 © NetworkSansar. All Rights Reserved</p>
+        <p className="site-footer__copyright">© 2026 Net Working Sansar. All Rights Reserved.</p>
       </div>
     </footer>
   );
@@ -1590,7 +1556,6 @@ function HomePage() {
       <ClientValues />
       <ClientFeedback />
       <Contact />
-      <Partners />
     </>
   );
 }
@@ -1694,7 +1659,6 @@ function ContactPage() {
         description="Get in touch with Net Working Sansar to discuss your goals and find a solution that fits."
       />
       <Contact />
-      <Partners />
     </>
   );
 }

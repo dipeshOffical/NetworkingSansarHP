@@ -549,26 +549,32 @@ button {
   gap: 12px;
 }
 
-.social-links a {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.social-facebook-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   color: #e2e8f0;
-  font-family: Arial, sans-serif;
   font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  font-weight: 600;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.social-links a:hover {
+.social-facebook-link svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.social-facebook-link:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 107, 44, 0.6);
-  background: rgba(255, 107, 44, 0.18);
+  border-color: rgba(255, 107, 44, 0.65);
+  background: rgba(255, 107, 44, 0.16);
   color: #fff;
 }
 
@@ -2885,7 +2891,7 @@ html.motion-ready [data-reveal].is-visible {
   position: relative;
   overflow: hidden;
   background: var(--white);
-  padding-block: 84px 56px;
+  padding-block: 84px 92px;
 }
 
 .contact {
